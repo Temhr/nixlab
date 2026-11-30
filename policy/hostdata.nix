@@ -1,6 +1,12 @@
 # Values derived from your fleet data (host addresses) that service modules used to read directly.
 {...}: {
-  flake.nixosModules.systm--policy--hostdata = {lib, options, allHosts, hostMeta, ...}: let
+  flake.nixosModules.systm--policy--hostdata = {
+    lib,
+    options,
+    allHosts,
+    hostMeta,
+    ...
+  }: let
     has = n: lib.hasAttrByPath ["snow" "services" n] options;
     hosts = lib.mapAttrs (_: h: {address = h.address;}) allHosts;
   in {

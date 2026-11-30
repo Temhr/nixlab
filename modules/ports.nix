@@ -13,9 +13,6 @@
 #      for that service at all (rare; a safety net, not meant to be
 #      kept in sync with #2 by hand).
 {...}: {
-  flake.nixosModules.systm--ports-nodered = {lib, ...}: {
-    services.nodered-service.port = lib.mkDefault 1880;
-  };
   flake.nixosModules.systm--ports-homepage = {lib, ...}: {
     services.homepage-nixlab.port = lib.mkDefault 3000;
   };

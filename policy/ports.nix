@@ -1,6 +1,10 @@
 # Fleet-wide default ports (replaces modules/ports.nix). A host file can still override with a plain assignment.
 {...}: {
-  flake.nixosModules.systm--policy--ports = {lib, options, ...}: let
+  flake.nixosModules.systm--policy--ports = {
+    lib,
+    options,
+    ...
+  }: let
     has = n: lib.hasAttrByPath ["snow" "services" n] options;
     d = lib.mkDefault;
   in {

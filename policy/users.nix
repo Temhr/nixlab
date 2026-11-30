@@ -1,6 +1,11 @@
 # Adds your main user to every service's extraUsers list (the old per-module config.nixlab.mainUser lines).
 {...}: {
-  flake.nixosModules.systm--policy--users = {lib, config, options, ...}: let
+  flake.nixosModules.systm--policy--users = {
+    lib,
+    config,
+    options,
+    ...
+  }: let
     main = config.nixlab.mainUser or "";
     svcOpts = options.snow.services or {};
     names = lib.filter (n: svcOpts.${n} ? extraUsers) (lib.attrNames svcOpts);
