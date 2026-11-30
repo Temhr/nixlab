@@ -49,6 +49,12 @@
       url = "github:cachix/pre-commit-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    snowbank = {
+      url = "github:Temhr/snowbank";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
+    };
     observability = {
       url = "github:Temhr/observability/v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,11 +78,13 @@
       ];
       imports = [
         (inputs.import-tree ./flake)
+        (inputs.import-tree ./external)
         (inputs.import-tree ./hardware)
         (inputs.import-tree ./home)
         (inputs.import-tree ./hosts)
         (inputs.import-tree ./modules)
         (inputs.import-tree ./overlays)
+        (inputs.import-tree ./policy)
         (inputs.import-tree ./shells)
         (inputs.import-tree ./sops)
         (inputs.import-tree ./stacks)

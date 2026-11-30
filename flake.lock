@@ -485,8 +485,35 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "observability": "observability",
         "pre-commit-hooks": "pre-commit-hooks_2",
+        "snowbank": "snowbank",
         "sops-nix": "sops-nix",
         "zen-browser": "zen-browser"
+      }
+    },
+    "snowbank": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "import-tree": [
+          "import-tree"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796050523,
+        "narHash": "sha256-GQ5k1+PPrkWuuCBAaNwg0/dla3xlIA+Rm8hae7B0jnY=",
+        "owner": "Temhr",
+        "repo": "snowbank",
+        "rev": "28fa49ddd17cdb8f7d08982d706fc30318a5b49c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Temhr",
+        "repo": "snowbank",
+        "type": "github"
       }
     },
     "sops-nix": {
