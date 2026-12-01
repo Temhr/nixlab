@@ -5,13 +5,13 @@
     self,
     ...
   }: let
-    cfg = config.services.nodered-service;
+    cfg = config.snow.services.node-red;
   in {
-    imports = [self.nixosModules.servc--node-red-nixlab];
+    imports = [self.nixosModules.servc--node-red];
     # ══════════════════════════════════════════════════════════════════════════
     # OPTIONS
     # ══════════════════════════════════════════════════════════════════════════
-    options.services.nodered-service.secretsFile = lib.mkOption {
+    options.snow.services.node-red.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./node-red.yaml;
       description = "Path to sops-encrypted secrets file";
@@ -41,7 +41,7 @@
       # ────────────────────────────────────────────────────────────────────────
       # Wire env file to service
       # ────────────────────────────────────────────────────────────────────────
-      services.nodered-service.credentialsEnvFile =
+      snow.services.node-red.credentialsEnvFile =
         config.sops.templates."node-red-credentials.env".path;
     };
   };

@@ -13,7 +13,7 @@
       # Services
       self.nixosModules.nsops--bookstack
       self.nixosModules.nsops--ollama
-      self.nixosModules.servc--comfyui-p5000
+      self.nixosModules.servc--comfyui
       self.nixosModules.servc--comfyui-extensions
       self.nixosModules.servc--comfyui-models
     ];
@@ -46,7 +46,7 @@
     quickemu.enable = true; #Quickly create and run optimised Windows, macOS and Linux virtual machines
 
     ## SELF-HOSTED SERVICES
-    services.ollama-stack = {
+    snow.services.ollama = {
       enable = true;
       acceleration = "cuda-p5000";
       extraUsers = [config.nixlab.mainUser];
@@ -62,7 +62,7 @@
       models = ["gemma4:31b" "qwen3.8:27b" "qwen3.6:35b"];
       openFirewall = true;
     };
-    services.comfyui-p5000 = {
+    snow.services.comfyui = {
       enable = true;
       # Network configuration
       listenAddress = "0.0.0.0"; # Listen on all interfaces
@@ -123,7 +123,7 @@
       ip saddr 10.88.0.0/16 tcp dport 3306 accept
     '';
 
-    services.bookstack-nixlab = {
+    snow.services.bookstack = {
       enable = true;
       listenAddress = "0.0.0.0";
       appURL = "http://${hostMeta.address}:6875";

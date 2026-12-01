@@ -24,7 +24,7 @@
     # ComfyUI Pin is in nixlab/overlays/_comfyui-p5000.nix
 
     # https://github.com/NousResearch/hermes-agent/tree/v2026.8.3 <- branch number
-    hermes-agent.url = "github:NousResearch/hermes-agent/v2026.8.3";
+    hermes-agent.follows = "snowbank/hermes-agent";
 
     # User environment management
     home-manager = {
@@ -49,6 +49,12 @@
       url = "github:cachix/pre-commit-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    snowbank = {
+      url = "github:Temhr/snowbank/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
+    };
     observability = {
       url = "github:Temhr/observability/v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,11 +78,13 @@
       ];
       imports = [
         (inputs.import-tree ./flake)
+        (inputs.import-tree ./external)
         (inputs.import-tree ./hardware)
         (inputs.import-tree ./home)
         (inputs.import-tree ./hosts)
         (inputs.import-tree ./modules)
         (inputs.import-tree ./overlays)
+        (inputs.import-tree ./policy)
         (inputs.import-tree ./shells)
         (inputs.import-tree ./sops)
         (inputs.import-tree ./stacks)

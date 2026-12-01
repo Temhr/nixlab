@@ -27,6 +27,9 @@
       self.nixosModules.hosts--hardw--power-management
 
       self.nixosModules.nsops--homepage
+      self.nixosModules.systm--policy--ports
+      self.nixosModules.systm--policy--users
+      self.nixosModules.systm--policy--hostdata
       self.nixosModules.nsops--ssh-keys
       self.nixosModules.stack--observability-nixlab
     ];
@@ -47,7 +50,7 @@
       serviceConfig.TimeoutStartSec = "60s";
     };
 
-    services.homepage-nixlab = {
+    snow.services.homepage = {
       enable = true;
       listenAddress = "0.0.0.0";
       openFirewall = true;

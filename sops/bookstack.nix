@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.bookstack-nixlab;
+    cfg = config.snow.services.bookstack;
   in {
-    imports = [self.nixosModules.servc--bookstack-nixlab];
-    options.services.bookstack-nixlab.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--bookstack];
+    options.snow.services.bookstack.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./bookstack.yaml;
       defaultText = lib.literalExpression "./bookstack.yaml";

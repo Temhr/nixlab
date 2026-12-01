@@ -93,7 +93,7 @@
       # uv) is not, and mcp-server-git needs it — add it explicitly.
       services.hermes-agent.extraPackages = [pkgs.uv];
 
-      services.nixlab-hermes.mcpServers = lib.mkMerge (
+      snow.services.hermes.mcpServers = lib.mkMerge (
         (lib.optional (cfg.fsAllowedPaths != []) {
           filesystem = {
             command = "npx";

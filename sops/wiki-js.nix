@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.wikijs-custom;
+    cfg = config.snow.services.wiki-js;
   in {
-    imports = [self.nixosModules.servc--wiki-js-nixlab];
-    options.services.wikijs-custom.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--wiki-js];
+    options.snow.services.wiki-js.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./wiki-js.yaml;
       defaultText = lib.literalExpression "./wiki-js.yaml";
@@ -27,7 +27,7 @@
         restartUnits = ["wiki-js.service"];
       };
 
-      services.wikijs-custom.appSecretFile =
+      snow.services.wiki-js.appSecretFile =
         config.sops.secrets.WIKIJS_SECRET.path;
     };
   };

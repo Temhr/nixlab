@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.syncthing-nixlab;
+    cfg = config.snow.services.syncthing;
   in {
-    imports = [self.nixosModules.servc--syncthing-nixlab];
-    options.services.syncthing-nixlab.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--syncthing];
+    options.snow.services.syncthing.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./syncthing.yaml;
       defaultText = lib.literalExpression "./syncthing.yaml";
@@ -44,7 +44,7 @@
 
       # Wire the decrypted env file path directly to the service module.
       # The main syncthing module reads this and passes it to EnvironmentFile.
-      services.syncthing-nixlab.secretsEnvFile =
+      snow.services.syncthing.secretsEnvFile =
         config.sops.secrets.syncthing-env.path;
     };
   };

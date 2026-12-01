@@ -4,10 +4,10 @@
     lib,
     ...
   }: let
-    cfg = config.services.nixlab-hermes;
+    cfg = config.snow.services.hermes;
   in {
-    imports = [self.nixosModules.servc--hermes-nixlab];
-    options.services.nixlab-hermes.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--hermes];
+    options.snow.services.hermes.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./hermes.env;
       defaultText = lib.literalExpression "./hermes.env";
@@ -26,7 +26,7 @@
         format = "dotenv";
         restartUnits = ["hermes-agent.service"];
       };
-      services.nixlab-hermes.messagingEnvFile = config.sops.secrets.HERMES_ENV.path;
+      snow.services.hermes.messagingEnvFile = config.sops.secrets.HERMES_ENV.path;
 
       sops.secrets.HERMES_DASHBOARD_HTPASSWD = lib.mkIf cfg.dashboard.basicAuth.enable {
         sopsFile = ./hermes-dashboard.htpasswd;
@@ -34,7 +34,7 @@
         owner = "nginx";
         restartUnits = ["nginx.service"];
       };
-      services.nixlab-hermes.dashboard.basicAuth.htpasswdFile =
+      snow.services.hermes.dashboard.basicAuth.htpasswdFile =
         lib.mkIf cfg.dashboard.basicAuth.enable config.sops.secrets.HERMES_DASHBOARD_HTPASSWD.path;
     };
   };

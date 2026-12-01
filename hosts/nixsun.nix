@@ -11,8 +11,6 @@
       self.nixosModules.hosts--core--nix
       self.nixosModules.hosts--profl--desktop
       # Services
-      self.nixosModules.stack--agent-infra
-      self.nixosModules.nsops--matrix
       self.nixosModules.nsops--ollama
     ];
   };
@@ -38,35 +36,7 @@
     quickemu.enable = true; #Quickly create and run optimised Windows, macOS and Linux virtual machines
 
     ## SELF-HOSTED SERVICES
-    services.matrix-nixlab = {
-      enable = true;
-      #initUsers.enable = false;
-    };
-
-    services.nixlab-agent-infra = {
-      enable = true;
-      fsAllowedPaths = ["/data/agent-infra/workspace"];
-      gitRepoPaths = ["/data/shelf/default/Projects/nixlab"];
-      gitWritable = true;
-    };
-    services.nixlab-hermes = {
-      enable = true;
-      model = {
-        baseUrl = "http://127.0.0.1:11434/v1";
-        default = "gemma4:e4b";
-      };
-      dashboard = {
-        enable = true;
-        listenAddress = "0.0.0.0";
-        openFirewall = true;
-        allowUnauthenticatedLan = true;
-      };
-      # Phase 2 — flip this on once Ollama is confirmed working, after adding
-      # MATRIX_USER_ID / MATRIX_PASSWORD to sops/hermes.env (see guide):
-      # matrix.enable = true;
-    };
-
-    services.ollama-stack = {
+    snow.services.ollama = {
       enable = true;
       acceleration = "cpu";
       extraUsers = [config.nixlab.mainUser];

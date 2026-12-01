@@ -5,7 +5,6 @@
 }: let
   inherit (inputs.nixpkgs) lib;
   hostsMeta = self.lib.hostsMeta;
-  nixlabLib = self.lib.nixlabLib;
 
   mkCommonModules = [
     inputs.sops-nix.nixosModules.sops
@@ -39,7 +38,6 @@ in {
         hostLib.nixosSystem {
           specialArgs = {
             inherit inputs self;
-            inherit nixlabLib;
             flakePath = self;
             allHosts = hostsMeta;
             hostMeta = meta;

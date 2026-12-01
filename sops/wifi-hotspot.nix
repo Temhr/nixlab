@@ -5,11 +5,11 @@
     self,
     ...
   }: let
-    cfg = config.services.wifi-hotspot-nixlab;
+    cfg = config.snow.services.wifi-hotspot;
   in {
-    imports = [self.nixosModules.systm--wifi-hotspot-nixlab];
+    imports = [self.nixosModules.servc--wifi-hotspot];
 
-    options.services.wifi-hotspot-nixlab.secretsFile = lib.mkOption {
+    options.snow.services.wifi-hotspot.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./wifi-hotspot.yaml;
       defaultText = lib.literalExpression "./wifi-hotspot.yaml";
@@ -31,7 +31,7 @@
         restartUnits = ["wifi-hotspot-${cfg.interface}.service"];
       };
 
-      services.wifi-hotspot-nixlab.passwordFile =
+      snow.services.wifi-hotspot.passwordFile =
         config.sops.secrets.wifi_hotspot_password.path;
     };
   };

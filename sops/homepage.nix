@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.homepage-nixlab;
+    cfg = config.snow.services.homepage;
   in {
-    imports = [self.nixosModules.servc--homepage-nixlab];
-    options.services.homepage-nixlab.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--homepage];
+    options.snow.services.homepage.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./homepage.yaml;
       defaultText = lib.literalExpression "./homepage.yaml";
@@ -27,7 +27,7 @@
         restartUnits = ["homepage.service"];
       };
 
-      services.homepage-nixlab.environmentFile =
+      snow.services.homepage.environmentFile =
         config.sops.secrets.HOMEPAGE_ENV.path;
     };
   };

@@ -27,7 +27,7 @@
     ## VIRTUALIZATIONS
 
     ## SELF-HOSTED SERVICES
-    services.wifi-hotspot-nixlab = {
+    snow.services.wifi-hotspot = {
       enable = false;
       interface = "wlp61s0";
       ssid = "nixzen-hotspot";
