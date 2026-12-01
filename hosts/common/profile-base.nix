@@ -16,10 +16,7 @@
       self.nixosModules.hosts--core--utilities
 
       self.nixosModules.hosts--autom--backup-home
-      self.nixosModules.hosts--autom--flake-update
       self.nixosModules.hosts--autom--nix-gc
-      self.nixosModules.hosts--autom--nixlab-gpull
-      self.nixosModules.hosts--autom--nixos-upgrade
       self.nixosModules.hosts--autom--ping-watchdog
 
       self.nixosModules.hosts--hardw--audio
@@ -30,6 +27,8 @@
       self.nixosModules.systm--policy--ports
       self.nixosModules.systm--policy--users
       self.nixosModules.systm--policy--hostdata
+      self.nixosModules.servc--fleet-gitops
+      self.nixosModules.systm--policy--fleet
       self.nixosModules.nsops--ssh-keys
       self.nixosModules.stack--observability-nixlab
     ];
