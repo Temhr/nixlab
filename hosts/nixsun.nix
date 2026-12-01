@@ -13,7 +13,6 @@
       # Services
       self.nixosModules.stack--agent-infra
       self.nixosModules.nsops--matrix
-      self.nixosModules.nsops--node-red
       self.nixosModules.nsops--ollama
     ];
   };
@@ -22,7 +21,6 @@
     pkgs,
     ...
   }: {
-    snow.services.node-red.enable = true;
     ## Graphical Shells ("none" "gnome" "plasma6")
     gShells.DE = "plasma6";
 
