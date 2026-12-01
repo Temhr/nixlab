@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.homeassistant-custom;
+    cfg = config.snow.services.home-assistant;
   in {
-    imports = [self.nixosModules.servc--home-assistant-nixlab];
-    options.services.homeassistant-custom.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--home-assistant];
+    options.snow.services.home-assistant.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./home-assistant.yaml;
       defaultText = lib.literalExpression "./home-assistant.yaml";
@@ -27,7 +27,7 @@
         restartUnits = ["home-assistant.service"];
       };
 
-      services.homeassistant-custom.secretsYamlFile =
+      snow.services.home-assistant.secretsYamlFile =
         config.sops.secrets.HA_SECRETS_YAML.path;
     };
   };

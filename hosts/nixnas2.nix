@@ -11,7 +11,7 @@
       self.nixosModules.hosts--core--nix-old
       self.nixosModules.hosts--profl--nas
       # Services
-      self.nixosModules.servc--syncthing-nixlab
+      self.nixosModules.servc--syncthing
     ];
   };
   flake.nixosModules.hosts--nixnas2 = {
@@ -20,7 +20,7 @@
     ...
   }: {
     ## SELF-HOSTED SERVICES
-    services.syncthing-nixlab = {
+    snow.services.syncthing = {
       enable = true;
       enableGuiAuth = false; # No username/password prompt
       dataDir = "/data/syncthing";

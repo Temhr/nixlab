@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.ollama-stack;
+    cfg = config.snow.services.ollama;
   in {
-    imports = [self.nixosModules.servc--ollama-nixlab];
-    options.services.ollama-stack.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--ollama];
+    options.snow.services.ollama.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./ollama.yaml;
       defaultText = lib.literalExpression "./ollama.yaml";
@@ -27,7 +27,7 @@
         restartUnits = ["open-webui.service"];
       };
 
-      services.ollama-stack.webuiSecretKeyFile =
+      snow.services.ollama.webuiSecretKeyFile =
         config.sops.secrets.WEBUI_SECRET_KEY.path;
     };
   };

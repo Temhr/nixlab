@@ -53,6 +53,7 @@
     "flake-parts_2": {
       "inputs": {
         "nixpkgs-lib": [
+          "snowbank",
           "hermes-agent",
           "nixpkgs"
         ]
@@ -74,7 +75,7 @@
     "hermes-agent": {
       "inputs": {
         "flake-parts": "flake-parts_2",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_3",
         "npm-lockfile-fix": "npm-lockfile-fix",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
@@ -169,7 +170,7 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
         "lastModified": 1795958226,
@@ -187,18 +188,15 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1785318670,
-        "narHash": "sha256-dN6Ou5x/+23FZLEpYP3IffO+NyJFzUlGumt1uu3MMaY=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "0954f7ee2f6bb3dc7d4e3d0d8bcb8fd4bde4cfc5",
-        "type": "github"
+        "lastModified": 1789546076,
+        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
+        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
     "nixpkgs-lib": {
@@ -282,19 +280,6 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1789546076,
-        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
-        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
         "lastModified": 1795963614,
         "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
         "owner": "nixos",
@@ -305,6 +290,22 @@
       "original": {
         "owner": "nixos",
         "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1785318670,
+        "narHash": "sha256-dN6Ou5x/+23FZLEpYP3IffO+NyJFzUlGumt1uu3MMaY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0954f7ee2f6bb3dc7d4e3d0d8bcb8fd4bde4cfc5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -328,6 +329,7 @@
     "npm-lockfile-fix": {
       "inputs": {
         "nixpkgs": [
+          "snowbank",
           "hermes-agent",
           "nixpkgs"
         ]
@@ -424,14 +426,17 @@
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
+          "snowbank",
           "hermes-agent",
           "nixpkgs"
         ],
         "pyproject-nix": [
+          "snowbank",
           "hermes-agent",
           "pyproject-nix"
         ],
         "uv2nix": [
+          "snowbank",
           "hermes-agent",
           "uv2nix"
         ]
@@ -453,6 +458,7 @@
     "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
+          "snowbank",
           "hermes-agent",
           "nixpkgs"
         ]
@@ -474,11 +480,14 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "hermes-agent": "hermes-agent",
+        "hermes-agent": [
+          "snowbank",
+          "hermes-agent"
+        ],
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-ollama": "nixpkgs-ollama",
         "nixpkgs-open-webui": "nixpkgs-open-webui",
         "nixpkgs-stable": "nixpkgs-stable",
@@ -495,6 +504,7 @@
         "flake-parts": [
           "flake-parts"
         ],
+        "hermes-agent": "hermes-agent",
         "import-tree": [
           "import-tree"
         ],
@@ -503,12 +513,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796050523,
-        "narHash": "sha256-GQ5k1+PPrkWuuCBAaNwg0/dla3xlIA+Rm8hae7B0jnY=",
-        "owner": "Temhr",
-        "repo": "snowbank",
-        "rev": "28fa49ddd17cdb8f7d08982d706fc30318a5b49c",
-        "type": "github"
+        "lastModified": 1796124686,
+        "narHash": "sha256-ex+o1Lvb7FebR0h9Anads6LcpgXVvF1+QpmVDN7uXn4=",
+        "path": "/home/temhr/flakes/snowbank",
+        "type": "path"
       },
       "original": {
         "owner": "Temhr",
@@ -539,10 +547,12 @@
     "uv2nix": {
       "inputs": {
         "nixpkgs": [
+          "snowbank",
           "hermes-agent",
           "nixpkgs"
         ],
         "pyproject-nix": [
+          "snowbank",
           "hermes-agent",
           "pyproject-nix"
         ]

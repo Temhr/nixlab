@@ -24,7 +24,7 @@
     # ComfyUI Pin is in nixlab/overlays/_comfyui-p5000.nix
 
     # https://github.com/NousResearch/hermes-agent/tree/v2026.8.3 <- branch number
-    hermes-agent.url = "github:NousResearch/hermes-agent/v2026.8.3";
+    hermes-agent.follows = "snowbank/hermes-agent";
 
     # User environment management
     home-manager = {

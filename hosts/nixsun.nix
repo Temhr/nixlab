@@ -38,7 +38,7 @@
     quickemu.enable = true; #Quickly create and run optimised Windows, macOS and Linux virtual machines
 
     ## SELF-HOSTED SERVICES
-    services.matrix-nixlab = {
+    snow.services.matrix = {
       enable = true;
       #initUsers.enable = false;
     };
@@ -49,7 +49,7 @@
       gitRepoPaths = ["/data/shelf/default/Projects/nixlab"];
       gitWritable = true;
     };
-    services.nixlab-hermes = {
+    snow.services.hermes = {
       enable = true;
       model = {
         baseUrl = "http://127.0.0.1:11434/v1";
@@ -66,7 +66,7 @@
       # matrix.enable = true;
     };
 
-    services.ollama-stack = {
+    snow.services.ollama = {
       enable = true;
       acceleration = "cpu";
       extraUsers = [config.nixlab.mainUser];

@@ -14,7 +14,7 @@
       self.nixosModules.nsops--ollama
       self.nixosModules.nsops--glance
       self.nixosModules.nsops--wiki-js
-      self.nixosModules.servc--zola-nixlab
+      self.nixosModules.servc--zola
     ];
   };
   flake.nixosModules.hosts--nixvat = {
@@ -42,19 +42,19 @@
     quickemu.enable = true; #Quickly create and run optimised Windows, macOS and Linux virtual machines
 
     ## SELF-HOSTED SERVICES
-    services.glance-nixlab = {
+    snow.services.glance = {
       enable = true;
       listenAddress = "0.0.0.0";
       openFirewall = true;
       dataDir = "/data/glance";
     };
-    services.wikijs-custom = {
+    snow.services.wiki-js = {
       enable = true;
       listenAddress = "0.0.0.0";
       dataDir = "/data/wiki-js";
       openFirewall = true;
     };
-    services.zola-nixlab = {
+    snow.services.zola = {
       enable = true;
       siteDir = "/data/www/myblog";
       listenAddress = "0.0.0.0";
@@ -69,7 +69,7 @@
       extraUsers = [config.nixlab.mainUser];
     };
 
-    services.ollama-stack = {
+    snow.services.ollama = {
       enable = true;
       acceleration = "cpu";
       extraUsers = [config.nixlab.mainUser];

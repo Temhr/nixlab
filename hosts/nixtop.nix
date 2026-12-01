@@ -11,7 +11,7 @@
       self.nixosModules.hosts--core--nix
       self.nixosModules.hosts--profl--desktop
       # Services
-      self.nixosModules.servc--waydroid-nixlab
+      self.nixosModules.servc--waydroid
     ];
   };
   flake.nixosModules.hosts--nixtop = {
@@ -40,7 +40,7 @@
     #quickemu.enable = true; #Quickly create and run optimised Windows, macOS and Linux virtual machines
 
     ## SELF-HOSTED SERVICES
-    services.waydroid-nixlab = {
+    snow.services.waydroid = {
       enable = true;
       dataDir = "/data/waydroid";
       allowedUsers = ["${config.nixlab.mainUser}"];

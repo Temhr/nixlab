@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.glance-nixlab;
+    cfg = config.snow.services.glance;
   in {
-    imports = [self.nixosModules.servc--glance-nixlab];
-    options.services.glance-nixlab.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--glance];
+    options.snow.services.glance.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./glance.yaml;
       defaultText = lib.literalExpression "./glance.yaml";
@@ -32,7 +32,7 @@
 
       # The sops secret is a bare env file (KEY=value lines), so we can use
       # it directly as an EnvironmentFile.
-      services.glance-nixlab.secretsEnvFile =
+      snow.services.glance.secretsEnvFile =
         config.sops.secrets.GLANCE_ENV.path;
     };
   };

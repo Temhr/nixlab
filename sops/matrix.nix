@@ -5,10 +5,10 @@
     self,
     ...
   }: let
-    cfg = config.services.matrix-nixlab;
+    cfg = config.snow.services.matrix;
   in {
-    imports = [self.nixosModules.servc--matrix-nixlab];
-    options.services.matrix-nixlab.secretsFile = lib.mkOption {
+    imports = [self.nixosModules.servc--matrix];
+    options.snow.services.matrix.secretsFile = lib.mkOption {
       type = lib.types.path;
       default = ./matrix.yaml;
       defaultText = lib.literalExpression "./matrix.yaml";
@@ -39,7 +39,7 @@
           };
         };
 
-      services.matrix-nixlab = {
+      snow.services.matrix = {
         registrationTokenFile = config.sops.secrets.MATRIX_REGISTRATION_TOKEN.path;
         initUsers.enable = lib.mkDefault true;
         initUsers.accounts = [
