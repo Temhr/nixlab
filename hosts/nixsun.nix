@@ -39,18 +39,18 @@
 
     ## SELF-HOSTED SERVICES
     snow.services.matrix = {
-      enable = true;
+      enable = false;
       #initUsers.enable = false;
     };
 
     services.nixlab-agent-infra = {
-      enable = true;
+      enable = false;
       fsAllowedPaths = ["/data/agent-infra/workspace"];
       gitRepoPaths = ["/data/shelf/default/Projects/nixlab"];
       gitWritable = true;
     };
     snow.services.hermes = {
-      enable = true;
+      enable = false;
       model = {
         baseUrl = "http://127.0.0.1:11434/v1";
         default = "gemma4:e4b";
