@@ -20,7 +20,6 @@
     ...
   }: {
 
-    snow.services.fleet-gitops.pause = true;
 
     ## Graphical Shells ("none" "gnome" "plasma6")
     gShells.DE = "plasma6";
