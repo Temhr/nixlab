@@ -9,7 +9,7 @@
     hostMeta ? {},
     ...
   }: let
-    obs = inputs.observability.nixosModules;
+    obs = inputs.snowstack.nixosModules;
     registry = self.lib.serviceRegistry {inherit config;};
     registryTcpTargets =
       lib.mapAttrsToList (_: e: "127.0.0.1:${toString e.port}")

@@ -14,7 +14,7 @@
     checks = lib.optionalAttrs (system == "x86_64-linux") (
       lib.foldl' (acc: host:
         acc
-        // inputs.observability.lib.observabilityHostChecks {
+        // inputs.snowstack.lib.observabilityHostChecks {
           inherit pkgs;
           name = host;
           hostConfig = self.nixosConfigurations.${host}.config;

@@ -55,8 +55,8 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.import-tree.follows = "import-tree";
     };
-    observability = {
-      url = "github:Temhr/observability/v0.4.0";
+    snowstack = {
+      url = "github:Temhr/snowstack/v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
       inputs.sops-nix.follows = "sops-nix";

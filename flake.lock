@@ -348,52 +348,19 @@
         "type": "github"
       }
     },
-    "observability": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "import-tree": "import-tree_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "nixpkgs-unstable": [
-          "nixpkgs-unstable"
-        ],
-        "pre-commit-hooks": "pre-commit-hooks",
-        "sops-nix": [
-          "sops-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795362299,
-        "narHash": "sha256-2MZWeyiA5h3zvWfyJhcWnoS4yj2vb6sR0/1MTe0CwVo=",
-        "owner": "Temhr",
-        "repo": "observability",
-        "rev": "1b701a43b2eff0092ab0a88052fb768ee5d1aa8a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Temhr",
-        "ref": "v0.4.0",
-        "repo": "observability",
-        "type": "github"
-      }
-    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
-          "observability",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1793686154,
-        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
+        "lastModified": 1795742716,
+        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "204b6977e00caac19e2313015a598543ca7be150",
+        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
         "type": "github"
       },
       "original": {
@@ -406,6 +373,7 @@
       "inputs": {
         "flake-compat": "flake-compat_2",
         "nixpkgs": [
+          "snowstack",
           "nixpkgs"
         ]
       },
@@ -492,9 +460,9 @@
         "nixpkgs-open-webui": "nixpkgs-open-webui",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "observability": "observability",
-        "pre-commit-hooks": "pre-commit-hooks_2",
+        "pre-commit-hooks": "pre-commit-hooks",
         "snowbank": "snowbank",
+        "snowstack": "snowstack",
         "sops-nix": "sops-nix",
         "zen-browser": "zen-browser"
       }
@@ -524,6 +492,38 @@
         "owner": "Temhr",
         "ref": "v0.2.0",
         "repo": "snowbank",
+        "type": "github"
+      }
+    },
+    "snowstack": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "import-tree": "import-tree_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-unstable": [
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": "pre-commit-hooks_2",
+        "sops-nix": [
+          "sops-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796166554,
+        "narHash": "sha256-jzh0B07zKqqSwDo6NNqiEdK1qWdCyRK2K0cf8AiS/1g=",
+        "owner": "Temhr",
+        "repo": "snowstack",
+        "rev": "f01c238267f5d2760bd0bfe87a36383f11a8df39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Temhr",
+        "ref": "v0.4.0",
+        "repo": "snowstack",
         "type": "github"
       }
     },
