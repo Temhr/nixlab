@@ -57,7 +57,7 @@
     };
     snowstack = {
       inputs.snowbank.follows = "snowbank";
-      url = "github:Temhr/snowstack/v0.5.0";
+      url = "github:Temhr/snowstack/v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
       inputs.sops-nix.follows = "sops-nix";
