@@ -18,9 +18,8 @@
       self.nixosModules.hosts--deskt--flatpak
       self.nixosModules.hosts--deskt--gui-shells
       self.nixosModules.hosts--deskt--ignore-lid
+      self.nixosModules.systm--policy--desktop
     ];
-    snow.services.prometheus.maintenance.expectedMounts = ["/data"];
-    services.observability.access.interfaces = [hostMeta.ethIface hostMeta.wifiIface];
 
     ## Automatic login for this user
     services.displayManager.autoLogin.user = config.nixlab.mainUser;
