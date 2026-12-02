@@ -19,7 +19,7 @@
       self.nixosModules.hosts--deskt--gui-shells
       self.nixosModules.hosts--deskt--ignore-lid
     ];
-    services.observability-prometheus.maintenance.expectedMounts = ["/data"];
+    snow.services.prometheus.maintenance.expectedMounts = ["/data"];
     services.observability.access.interfaces = [hostMeta.ethIface hostMeta.wifiIface];
 
     ## Automatic login for this user

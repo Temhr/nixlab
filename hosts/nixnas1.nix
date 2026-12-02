@@ -20,7 +20,7 @@
     ...
   }: {
     ## SELF-HOSTED SERVICES
-    services.observability-grafana.extraDashboards = ["zfs-monitoring"];
+    snow.services.grafana.extraDashboards = ["zfs-monitoring"];
 
     snow.services.syncthing = {
       enable = true;

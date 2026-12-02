@@ -24,17 +24,17 @@
       probes.tcpTargets = lib.mkDefault registryTcpTargets;
       integrations.nvidia.enable = lib.mkDefault (builtins.elem "nvidia" config.services.xserver.videoDrivers);
     };
-    services.observability-prometheus.maintenance.alerts.features.zfsMembers = lib.mkDefault true;
-    services.observability-grafana.timersRegex = lib.mkDefault "nixos-upgrade.timer|flake-update.timer|backup-home.timer|nixlab-gpull.timer|nix-gc.timer";
+    snow.services.prometheus.maintenance.alerts.features.zfsMembers = lib.mkDefault true;
+    snow.services.grafana.timersRegex = lib.mkDefault "nixos-upgrade.timer|flake-update.timer|backup-home.timer|nixlab-gpull.timer|nix-gc.timer";
 
-    services.observability-alertmanager.secretsFile = lib.mkDefault ../sops/alertmanager.env;
-    services.observability-grafana.secretsFile = lib.mkDefault ../sops/grafana.yaml;
+    snow.services.alertmanager.secretsFile = lib.mkDefault ../sops/alertmanager.env;
+    snow.services.grafana.secretsFile = lib.mkDefault ../sops/grafana.yaml;
 
     # Plain assignment on purpose (lists merge; mkDefault would be dropped if a host set its own).
-    services.observability-loki.extraUsers = mainUsers;
-    services.observability-grafana.extraUsers = mainUsers;
-    services.observability-alloy.extraUsers = mainUsers;
-    services.observability-ntfy.extraUsers = mainUsers;
-    services.observability-prometheus.extraUsers = mainUsers;
+    snow.services.loki.extraUsers = mainUsers;
+    snow.services.grafana.extraUsers = mainUsers;
+    snow.services.alloy.extraUsers = mainUsers;
+    snow.services.ntfy.extraUsers = mainUsers;
+    snow.services.prometheus.extraUsers = mainUsers;
   };
 }

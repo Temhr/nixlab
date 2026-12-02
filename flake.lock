@@ -481,16 +481,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796154541,
-        "narHash": "sha256-7h8MPM6skrjo0Ym+k38lQEuGj0L3TmLUsQfzy25Bwvs=",
+        "lastModified": 1796206407,
+        "narHash": "sha256-GwRCsRkUtS8Rt/Xlb953q1JVNMQEQgPdJDOzVrRsMTY=",
         "owner": "Temhr",
         "repo": "snowbank",
-        "rev": "b5117fe85205fefb27d9bf947cf3d0fda15c8f9b",
+        "rev": "a8f40c6c694c4de2cbb3bce56222ba14cb6b4aed",
         "type": "github"
       },
       "original": {
         "owner": "Temhr",
-        "ref": "v0.2.0",
+        "ref": "v0.3.0",
         "repo": "snowbank",
         "type": "github"
       }
@@ -508,21 +508,24 @@
           "nixpkgs-unstable"
         ],
         "pre-commit-hooks": "pre-commit-hooks_2",
+        "snowbank": [
+          "snowbank"
+        ],
         "sops-nix": [
           "sops-nix"
         ]
       },
       "locked": {
-        "lastModified": 1796167760,
-        "narHash": "sha256-LYQLZqkOy3x1cy6Isq9GXzE2rCZvhrQqPKbMsgiuGK0=",
+        "lastModified": 1796207694,
+        "narHash": "sha256-PwkKyHQueT5HL6LSQhP4oLOLXUB8oWpz1XYZM+RqLkQ=",
         "owner": "Temhr",
         "repo": "snowstack",
-        "rev": "8fb68a2ed0088555948cbe3433e4a799fb246e90",
+        "rev": "20102845f55e81df04b7fa6d99e544d96e7bb91d",
         "type": "github"
       },
       "original": {
         "owner": "Temhr",
-        "ref": "v0.4.0",
+        "ref": "v0.5.0",
         "repo": "snowstack",
         "type": "github"
       }
