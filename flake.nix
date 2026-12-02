@@ -56,6 +56,7 @@
       inputs.import-tree.follows = "import-tree";
     };
     snowstack = {
+      inputs.snowbank.follows = "snowbank";
       url = "github:Temhr/snowstack/v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
