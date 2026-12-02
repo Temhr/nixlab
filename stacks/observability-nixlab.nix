@@ -16,7 +16,7 @@
       (lib.filterAttrs (k: _: registry.enabled.${k} or false) (registry.endpoints or {}));
     mainUsers = let u = config.nixlab.mainUser or ""; in lib.optional (u != "") u;
   in {
-    imports = [obs.stack--observability obs.nsops--observability-alertmanager obs.nsops--observability-grafana];
+    imports = [obs.stack--observability self.nixosModules.nsops--observability-alertmanager self.nixosModules.nsops--observability-grafana];
 
     services.observability = {
       publicHost = lib.mkDefault (hostMeta.address or null);
