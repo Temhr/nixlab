@@ -3,7 +3,7 @@
     imports = [
       self.nixosModules.hosts--autom--backup-phone-media
     ];
-    services.observability-prometheus.maintenance.expectedMounts = ["/mirror"];
+    snow.services.prometheus.maintenance.expectedMounts = ["/mirror"];
     services.observability.access.interfaces = [hostMeta.ethIface];
   };
 }

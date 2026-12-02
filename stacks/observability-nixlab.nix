@@ -24,7 +24,7 @@
       probes.tcpTargets = lib.mkDefault registryTcpTargets;
       integrations.nvidia.enable = lib.mkDefault (builtins.elem "nvidia" config.services.xserver.videoDrivers);
     };
-    services.observability-prometheus.maintenance.alerts.features.zfsMembers = lib.mkDefault true;
+    snow.services.prometheus.maintenance.alerts.features.zfsMembers = lib.mkDefault true;
     snow.services.grafana.timersRegex = lib.mkDefault "nixos-upgrade.timer|flake-update.timer|backup-home.timer|nixlab-gpull.timer|nix-gc.timer";
 
     snow.services.alertmanager.secretsFile = lib.mkDefault ../sops/alertmanager.env;
@@ -34,7 +34,7 @@
     snow.services.loki.extraUsers = mainUsers;
     snow.services.grafana.extraUsers = mainUsers;
     snow.services.alloy.extraUsers = mainUsers;
-    services.observability-ntfy.extraUsers = mainUsers;
-    services.observability-prometheus.extraUsers = mainUsers;
+    snow.services.ntfy.extraUsers = mainUsers;
+    snow.services.prometheus.extraUsers = mainUsers;
   };
 }
