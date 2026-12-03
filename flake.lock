@@ -481,16 +481,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796206407,
-        "narHash": "sha256-GwRCsRkUtS8Rt/Xlb953q1JVNMQEQgPdJDOzVrRsMTY=",
+        "lastModified": 1796263456,
+        "narHash": "sha256-Eqa6KOA3G5bBXC0J0gXZQgY002Ej6SJBs2m4eEULw34=",
         "owner": "Temhr",
         "repo": "snowbank",
-        "rev": "a8f40c6c694c4de2cbb3bce56222ba14cb6b4aed",
+        "rev": "4a4561e2e29e2428522e4b84337f0e41ed33a693",
         "type": "github"
       },
       "original": {
         "owner": "Temhr",
-        "ref": "v0.3.0",
+        "ref": "vA",
         "repo": "snowbank",
         "type": "github"
       }
@@ -516,16 +516,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796217207,
-        "narHash": "sha256-TUVTo7pX7da9T3t+sTsawn2JRs6tRnUHD6qilc5WX40=",
+        "lastModified": 1796264040,
+        "narHash": "sha256-1whkcc2ALfJpID3CzBg4zIw/ONRsCe3G/y6+LXwx1ZQ=",
         "owner": "Temhr",
         "repo": "snowstack",
-        "rev": "35eccb977db77cb1e1f03bc5d3397404995522ff",
+        "rev": "65df4e8c12ef5f4912b2936b8849ef631ef1ca7d",
         "type": "github"
       },
       "original": {
         "owner": "Temhr",
-        "ref": "v0.6.0",
+        "ref": "vB",
         "repo": "snowstack",
         "type": "github"
       }
