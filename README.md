@@ -1001,7 +1001,7 @@ If one user@host combination needs unique content beyond the shared profile (e.g
 # home/users/temhr-nixace.nix
 { ... }: {
   flake.homeModules.temhr-nixace-extra = { pkgs, ... }: {
-    home.packages = with pkgs; [ nvtopPackages.nvidia cudatoolkit ];
+    home.packages = with pkgs; [ nvtop cudatoolkit ];
     home.sessionVariables = { CUDA_VISIBLE_DEVICES = "0"; };
   };
 }
