@@ -50,14 +50,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     snowbank = {
-      url = "github:Temhr/snowbank/v0.3.0";
+      url = "github:Temhr/snowbank/vA";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.import-tree.follows = "import-tree";
     };
     snowstack = {
       inputs.snowbank.follows = "snowbank";
-      url = "github:Temhr/snowstack/v0.6.0";
+      url = "github:Temhr/snowstack/vB";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
       inputs.sops-nix.follows = "sops-nix";
