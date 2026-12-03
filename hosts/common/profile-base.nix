@@ -27,6 +27,7 @@
       self.nixosModules.systm--policy--ports
       self.nixosModules.systm--policy--users
       self.nixosModules.systm--policy--hostdata
+      self.nixosModules.systm--policy--ai
       self.nixosModules.systm--policy--base
       self.nixosModules.servc--fleet-gitops
       self.nixosModules.systm--policy--fleet
