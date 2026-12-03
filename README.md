@@ -4,7 +4,7 @@ Modular NixOS configuration for laptops, desktops, and homelab servers — built
 
 New here? [Architecture at a Glance](#architecture-at-a-glance) is the one-minute version; [Core Concepts](#core-concepts) is the canonical explanation everything else links back to. Looking for monitoring? It lives in its own flake; [Observability](#observability-external-flake) explains how nixlab consumes it, and [Deployment & Automation](#deployment--automation) explains how changes reach the hosts.
 
-Adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with inspiration from [EmergentMind](https://www.youtube.com/@EmergentMind), [Vimjoyer](https://www.youtube.com/@vimjoyer), and the NixOS community. Rewritten almost entirely with Claude.
+Adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with inspiration from [EmergentMind](https://www.youtube.com/@Emergent_Mind), [Vimjoyer](https://www.youtube.com/@vimjoyer), and the NixOS community. Rewritten almost entirely with Claude.
 
 ---
 
