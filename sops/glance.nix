@@ -1,39 +1,16 @@
-{...}: {
-  flake.nixosModules.nsops--glance = {
-    config,
-    lib,
-    self,
-    ...
-  }: let
-    cfg = config.snow.services.glance;
-  in {
-    imports = [self.nixosModules.servc--glance];
-    options.snow.services.glance.secretsFile = lib.mkOption {
-      type = lib.types.path;
-      default = ./glance.yaml;
-      defaultText = lib.literalExpression "./glance.yaml";
-      description = ''
+{self, ...}: {
+  flake.nixosModules.nsops--glance = self.lib.mkNsops {
+    service = "glance";
+    module = "servc--glance";
+    file = ./glance.yaml;
+    secret = "GLANCE_ENV";
+    target = "secretsEnvFile";
+    restartUnits = ["glance.service"];
+    description = ''
         Path to the sops-encrypted glance secrets file.
         The decrypted content must be a KEY=value env file
         (one variable per line, no shell quoting needed for simple values).
         Defaults to glance.yaml co-located with this module.
-      '';
-    };
-
-    config = lib.mkIf cfg.enable {
-      sops.secrets.GLANCE_ENV = {
-        sopsFile = cfg.secretsFile;
-        owner = cfg.user;
-        group = cfg.group;
-        # sops-nix decrypts this as a bare multi-line string; the preStart
-        # wrapper below converts it to a proper KEY=value env file format.
-        restartUnits = ["glance.service"];
-      };
-
-      # The sops secret is a bare env file (KEY=value lines), so we can use
-      # it directly as an EnvironmentFile.
-      snow.services.glance.secretsEnvFile =
-        config.sops.secrets.GLANCE_ENV.path;
-    };
+    '';
   };
 }
