@@ -1,18 +1,13 @@
-{...}: {
-  flake.nixosModules.nsops--syncthing = {
-    config,
-    lib,
-    self,
-    ...
-  }: let
-    cfg = config.snow.services.syncthing;
-  in {
-    imports = [self.nixosModules.servc--syncthing];
-    options.snow.services.syncthing.secretsFile = lib.mkOption {
-      type = lib.types.path;
-      default = ./syncthing.yaml;
-      defaultText = lib.literalExpression "./syncthing.yaml";
-      description = ''
+{self, ...}: {
+  flake.nixosModules.nsops--syncthing = self.lib.mkNsops {
+    service = "syncthing";
+    module = "servc--syncthing";
+    file = ./syncthing.yaml;
+    secret = "syncthing-env";
+    target = "secretsEnvFile";
+    restartUnits = ["syncthing.service"];
+    format = "binary";
+    description = ''
         Path to the sops-encrypted syncthing secrets file.
         The file must be encrypted in binary format and contain a KEY=value
         env file with the following variables:
@@ -27,25 +22,6 @@
 
         Defaults to syncthing.yaml co-located with this module.
         Override per-host if needed.
-      '';
-    };
-
-    config = lib.mkIf cfg.enable {
-      # Declare a single binary secret — the file content IS the env file.
-      # sops-nix decrypts it to a path before any service starts.
-      sops.secrets.syncthing-env = {
-        sopsFile = cfg.secretsFile;
-        format = "binary";
-        owner = cfg.user;
-        group = cfg.group;
-        # Restart syncthing when the secret is rotated
-        restartUnits = ["syncthing.service"];
-      };
-
-      # Wire the decrypted env file path directly to the service module.
-      # The main syncthing module reads this and passes it to EnvironmentFile.
-      snow.services.syncthing.secretsEnvFile =
-        config.sops.secrets.syncthing-env.path;
-    };
+    '';
   };
 }

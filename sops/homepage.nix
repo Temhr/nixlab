@@ -1,34 +1,15 @@
-{...}: {
-  flake.nixosModules.nsops--homepage = {
-    config,
-    lib,
-    self,
-    ...
-  }: let
-    cfg = config.snow.services.homepage;
-  in {
-    imports = [self.nixosModules.servc--homepage];
-    options.snow.services.homepage.secretsFile = lib.mkOption {
-      type = lib.types.path;
-      default = ./homepage.yaml;
-      defaultText = lib.literalExpression "./homepage.yaml";
-      description = ''
+{self, ...}: {
+  flake.nixosModules.nsops--homepage = self.lib.mkNsops {
+    service = "homepage";
+    module = "servc--homepage";
+    file = ./homepage.yaml;
+    secret = "HOMEPAGE_ENV";
+    target = "environmentFile";
+    restartUnits = ["homepage.service"];
+    description = ''
         Path to the sops-encrypted homepage secrets file.
         The decrypted content must be KEY=value env file lines.
         Defaults to homepage.yaml co-located with this module.
-      '';
-    };
-
-    config = lib.mkIf cfg.enable {
-      sops.secrets.HOMEPAGE_ENV = {
-        sopsFile = cfg.secretsFile;
-        owner = cfg.user;
-        group = cfg.group;
-        restartUnits = ["homepage.service"];
-      };
-
-      snow.services.homepage.environmentFile =
-        config.sops.secrets.HOMEPAGE_ENV.path;
-    };
+    '';
   };
 }
