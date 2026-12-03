@@ -1,34 +1,15 @@
-{...}: {
-  flake.nixosModules.nsops--wiki-js = {
-    config,
-    lib,
-    self,
-    ...
-  }: let
-    cfg = config.snow.services.wiki-js;
-  in {
-    imports = [self.nixosModules.servc--wiki-js];
-    options.snow.services.wiki-js.secretsFile = lib.mkOption {
-      type = lib.types.path;
-      default = ./wiki-js.yaml;
-      defaultText = lib.literalExpression "./wiki-js.yaml";
-      description = ''
+{self, ...}: {
+  flake.nixosModules.nsops--wiki-js = self.lib.mkNsops {
+    service = "wiki-js";
+    module = "servc--wiki-js";
+    file = ./wiki-js.yaml;
+    secret = "WIKIJS_SECRET";
+    target = "appSecretFile";
+    restartUnits = ["wiki-js.service"];
+    description = ''
         Path to the sops-encrypted wiki-js secrets file.
         Defaults to wiki-js.yaml co-located with this module.
         Override per-host if needed.
-      '';
-    };
-
-    config = lib.mkIf cfg.enable {
-      sops.secrets.WIKIJS_SECRET = {
-        sopsFile = cfg.secretsFile;
-        owner = cfg.user;
-        group = cfg.group;
-        restartUnits = ["wiki-js.service"];
-      };
-
-      snow.services.wiki-js.appSecretFile =
-        config.sops.secrets.WIKIJS_SECRET.path;
-    };
+    '';
   };
 }
