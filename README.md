@@ -2,9 +2,9 @@
 
 Modular NixOS configuration for laptops, desktops, and homelab servers — built on the **Dendritic Pattern** with **flake-parts**, where every file self-registers its own output (including its own metadata and library functions). The reusable parts live in two sibling repositories — **[snowbank](https://github.com/Temhr/snowbank)** (service modules and shared helpers) and **[snowstack](https://github.com/Temhr/snowstack)** (stacks, today the observability stack) — which nixlab pins by tag. nixlab itself holds the *fleet*: hosts, hardware, users, secrets wiring, and the *policy* that says how the shared services are configured here.
 
-New here? [Architecture at a Glance](#architecture-at-a-glance) is the one-minute version; [The Three Repositories](#the-three-repositories) says what lives where; [Core Concepts](#core-concepts) is the canonical explanation everything else links back to. Looking for monitoring? It is the observability stack in snowstack, built from services in snowbank; [Observability](#observability-snowstack--snowbank) explains how nixlab consumes it, and [Deployment & Automation](#deployment--automation) explains how changes reach the machines.
+New here? [Architecture at a Glance](#architecture-at-a-glance) is a one-minute overview; [The Three Repositories](#the-three-repositories) says what lives where; [Core Concepts](#core-concepts) is the canonical reference for the rest of the README. Looking for monitoring? It is the observability stack in snowstack, built from services in snowbank; [Observability](#observability-snowstack--snowbank) explains how nixlab uses it, and [Deployment & Automation](#deployment--automation) explains how changes reach each machine.
 
-Adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with inspiration from [EmergentMind](https://www.youtube.com/@EmergentMind), [Vimjoyer](https://www.youtube.com/@vimjoyer), and the NixOS community. Rewritten almost entirely with Claude.
+Adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with inspiration from [EmergentMind](https://www.youtube.com/@Emergent_Mind), [Vimjoyer](https://www.youtube.com/@vimjoyer), and the NixOS community. Rewritten almost entirely with Claude.
 
 ---
 
@@ -63,14 +63,14 @@ Adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/ni
 - **Overlays** — `final: prev: {...}` functions that extend/override a nixpkgs instance
 - **Priority / `mkDefault` / `mkForce`** — options carry an implicit priority, lower wins: plain `= value;` = 100, `lib.mkDefault` = 1000 (easily overridden), `lib.mkForce` = 50 (hard to override). nixlab uses this deliberately to build precedence chains (see [Coupling Principles](#coupling-principles)) instead of relying on file-load order.
   - **Input `follows`** — `inputs.x.inputs.nixpkgs.follows = "nixpkgs"` makes a dependency reuse *your* copy of an input instead of locking its own; it is how three repositories end up with exactly one nixpkgs and one snowbank revision
-  - **`--override-input name path:/dir`** — builds against a local checkout instead of the pinned tag, without touching `flake.lock`; the development loop across repositories
+  - **`--override-input name path:/dir`** — builds against a local checkout instead of the pinned tag, without changing `flake.lock`; this supports cross-repository development
 
 </details>
 
 ---
 ## Architecture at a Glance
 
-Three independent metadata axes describe *what exists* (hardware, hosts, users). Three builder functions turn that metadata into *real configuration*. Every file that participates — metadata, builder, or module — registers its own output; there's no central list.
+Three independent metadata axes describe *what exists* (hardware, hosts, users). Three builder functions turn that metadata into *real configuration*. Every metadata, builder, and module file registers its own output. No central list is needed.
 
 ```
                               flake.nix
@@ -134,12 +134,12 @@ How the pieces meet inside nixlab:
 | anything that reads host metadata, secrets, or `config.nixlab.*` | **nixlab** |
 | a host, user, or machine | **nixlab** `flake/data/` + `hosts/`/`home/`/`hardware/` |
 
-**Pins.** `flake.nix` pins `snowbank` and `snowstack` by tag; `snowstack`'s own snowbank input `follows` nixlab's, and `hermes-agent` follows `snowbank/hermes-agent`, so `flake.lock` holds exactly one revision of each. A tag survives `nix flake update`; see [Working Across the Three Repositories](#working-across-the-three-repositories).
+**Pins.** `flake.nix` pins `snowbank` and `snowstack` by tag; `snowstack`'s own snowbank input `follows` nixlab's, and `hermes-agent` follows `snowbank/hermes-agent`, so `flake.lock` holds exactly one revision of each. `nix flake update` preserves the tag; see [Working Across the Three Repositories](#working-across-the-three-repositories).
 
 ---
 ## Core Concepts
 
-The four recurring ideas in this repo, explained once here — every other section links back instead of re-explaining.
+This section explains the repo's four recurring ideas. Other sections link here rather than repeat them.
 
 ### Self-Registering Modules
 
@@ -147,17 +147,17 @@ Every contributing file registers its own output, keyed by its own name. Only fi
 
 | Mechanism | How it works |
 |---|---|
-| **Discovery** | [import-tree](https://github.com/vic/import-tree) walks each top-level directory (`flake/`, `hosts/`, `home/`, ...) and evaluates every `.nix` file **except paths containing an `_`-prefixed segment**. Adding a file requires no edit anywhere else — see [Entry Point & Orchestration Files](#entry-point--orchestration-files). |
+| **Discovery** | [import-tree](https://github.com/vic/import-tree) walks each top-level directory (`flake/`, `hosts/`, `home/`,...) and evaluates every `.nix` file **except paths containing an `_`-prefixed segment**. Adding a file requires no edit anywhere else — see [Entry Point & Orchestration Files](#entry-point--orchestration-files). |
 | **Registration** | Each file assigns into `flake.nixosModules.<name>`, `flake.homeModules.<name>`, or `flake.lib.<name>` — all declared as mergeable options (`lazyAttrsOf raw`, in `flake/schema/options.nix`), so [flake-parts](https://github.com/hercules-ci/flake-parts) deep-merges every contribution into one attrset. |
-| **Consumption** | Other files reference results only by registered name (`self.nixosModules.foo`, `self.lib.bar`) — never by path. Since `self` resolves lazily, this works regardless of tree position or evaluation order — see [Self-Registration in Practice](#self-registration-in-practice). |
+| **Consumption** | Other files reference results only by registered name (`self.nixosModules.foo`, `self.lib.bar`) — never by file path. Since `self` resolves lazily, this works regardless of tree position or evaluation order — see [Self-Registration in Practice](#self-registration-in-practice). |
 | **The contract** | Nothing is wired by path, so a file can move anywhere without breaking its dependents, as long as its registered name stays the same. |
 
-This is one pattern, not two — it applies identically to config modules (`nixosModules`/`homeModules`) and to metadata/library functions (`flake.lib`).
+This single pattern applies to config modules (`nixosModules`/`homeModules`) and to metadata/library functions (`flake.lib`).
 
 
 ### The Dendritic Pattern
 
-Machines are assembled from capabilities rather than configured individually: **Features → Profiles → Hosts**, general to specific — *"which features does this machine require?"* Applies identically on the NixOS and home-manager sides.
+Machines are assembled from capabilities, not configured individually: **Features → Profiles → Hosts**, general to specific — *"which features does this machine require?"* This applies to both NixOS and Home Manager.
 
 1. **Feature Modules** — standalone services (snowbank `services/`, reached through the shim), secrets wiring (`sops/`), or modules grouped by shared behaviour (`hosts/common/{core,desktop,apps,automation,hardware}`, `home/common/{core,apps,shell}`)
 2. **Policy, stacks & adapters** — `policy/` holds this fleet's values for the shared services; `stacks/` holds (a) *adapters*: thin modules that translate nixlab's facts (host metadata, the service registry, encrypted files) into the option surface of a **stack from snowstack** such as observability, and (b) *local stacks*: bundles of services that only make sense in this fleet (`agent-infra.nix`, unfinished)
@@ -167,7 +167,7 @@ Machines are assembled from capabilities rather than configured individually: **
 
 ### Three-Axis Metadata: Hardware, Hosts & Users
 
-Physical hardware, host identity, and user identity are three deliberately independent axes — none hardcoded into another. This lets any users mix and match across any hosts (e.g. `temhr` on `nixace`; `temhr`+`guest` on `nixvat`; `guest`+`rhmet` on `nixsun`), and lets one hardware profile (e.g. `workstation-nvidia`) back multiple machines, with no per-combo boilerplate.
+Physical hardware, host identity, and user identity are independent axes. None is hardcoded into another. This lets any users mix and match across any hosts (e.g. `temhr` on `nixace`; `temhr`+`guest` on `nixvat`; `guest`+`rhmet` on `nixsun`), and lets one hardware profile (e.g. `workstation-nvidia`) back multiple machines, without per-combination boilerplate.
 
 | Axis | Question | Lives in | Built via | Independent of |
 |---|---|---|---|---|
@@ -232,7 +232,7 @@ nixace = mkHostMeta {
 };
 ```
 
-Generators turn metadata into config with zero per-combo files required by default:
+Generators turn metadata into configuration without requiring per-combination files:
 ```nix
 mkHomeUsersForHost   = hostName: lib.genAttrs hostsMeta.${hostName}.homeUsers   (mkHomeUser hostName ...);
 mkSystemUsersForHost = hostName: lib.genAttrs hostsMeta.${hostName}.systemUsers (mkSystemUser ...);
@@ -246,7 +246,7 @@ mkSystemUsersForHost = hostName: lib.genAttrs hostsMeta.${hostName}.systemUsers 
 
 ### Builder Functions
 
-Functions turn validated metadata into real `nixosConfigurations` / `home-manager.users`. They are defined in **one** file, `flake/builders/fleet.nix`, as `mkFleet`: a single function whose inputs (`hostsMeta`, `usersMeta`, `hardwareMeta`, `nixpkgsConfig`, `overlays`, flake `inputs`/`self`, and the common module lists) are all explicit, so nothing inside it reads `self.lib`. The registration at the bottom of the file passes nixlab's own data in and publishes the results under the same names as before. Described once here; the rest of this README just calls them by name.
+Functions convert validated metadata into `nixosConfigurations` and `home-manager.users`. They are defined in **one** file, `flake/builders/fleet.nix`, as `mkFleet`: a single function whose inputs (`hostsMeta`, `usersMeta`, `hardwareMeta`, `nixpkgsConfig`, `overlays`, flake `inputs`/`self`, and the common module lists) are all explicit, so nothing inside it reads `self.lib`. The registration at the bottom of the file passes nixlab's own data in and publishes the results under the same names as before. Described once here; the rest of this README refers to them by name.
 
 | Function | Consumes | Does | Full detail |
 |---|---|---|---|
@@ -256,7 +256,7 @@ Functions turn validated metadata into real `nixosConfigurations` / `home-manage
 | `mkSystemUsersForHost` / `mkSystemUser` (+ `mkSystemGroupsForHost`, `mkSystemPolicyForHost`) | `hostsMeta`, `usersMeta` | One NixOS system account per user assigned to a host, its group, and the passwordless-account policy | [Build Flows](#build-flows) |
 | `mkNsops { service; module; file; secret; target; restartUnits; … }` | — | Builds the repeated `nsops--<service>` secrets module (one secret → one service option) | [Secrets Management](#secrets-management) |
 
-A username existing as a login account (`systemUsers`) and as a home-manager profile (`homeUsers`) are two independently-controlled facts, not one hardcoded assumption.
+A username's login account (`systemUsers`) and Home Manager profile (`homeUsers`) are independent facts, not a single assumption.
 
 ### Policy
 
@@ -291,7 +291,7 @@ A username existing as a login account (`systemUsers`) and as a home-manager pro
 | `flake/pkgs.nix` | Source of truth for overlays and `nixpkgsConfig` | See [Entry Point & Orchestration Files](#entry-point--orchestration-files) |
 | `external/`, `policy/` | The snowbank shim; this fleet's values for shared services | See [The Three Repositories](#the-three-repositories) and [Policy](#policy) |
 
-Rule of thumb: "is it data, a type/constructor, a generator, a value for a shared service, or tooling?" answers where a new file goes.
+In short, "is it data, a type/constructor, a generator, a value for a shared service, or tooling?" answers where a new file goes.
 
 ### Entry Point & Orchestration Files
 
@@ -299,7 +299,7 @@ Rule of thumb: "is it data, a type/constructor, a generator, a value for a share
 <summary><i>(click to expand)</i></summary>
 <p></p>
 
-`flake.nix` is a pure delegation layer. [flake-parts](https://github.com/hercules-ci/flake-parts) structures outputs as composable modules; [import-tree](https://github.com/vic/import-tree) auto-discovers every `.nix` file per top-level directory (see [Self-Registering Modules](#self-registering-modules)). **Paths with an `_`-prefixed segment are skipped**, which is how helper files stay private to their owning module.
+`flake.nix` is a pure delegation layer. [flake-parts](https://github.com/hercules-ci/flake-parts) structures outputs as composable modules; [import-tree](https://github.com/vic/import-tree) auto-discovers every `.nix` file per top-level directory (see [Self-Registering Modules](#self-registering-modules)). **Paths with an `_`-prefixed segment are skipped**, so helper files stay private to their owning module.
 
 ```nix
 outputs = inputs @ { flake-parts, ... }:
@@ -371,7 +371,7 @@ Both halves of self-registration (see [Self-Registering Modules](#self-registeri
 }
 ```
 
-**Registering `flake.lib`** (metadata + generators) is the identical pattern into a different option — a `lazyAttrsOf raw` that flake-parts deep-merges. Metadata (`hostsMeta`, `usersMeta`, `hardwareMeta`), constructors (`mkHostMeta`, `mkMachineMeta`), generators (`mkHost`, `mkHomeUser`, `mkNsops`, ...) and the service registry each live in their own file:
+**Registering `flake.lib`** (metadata + generators) is the identical pattern into a different option — a `lazyAttrsOf raw` that flake-parts deep-merges. Metadata (`hostsMeta`, `usersMeta`, `hardwareMeta`), constructors (`mkHostMeta`, `mkMachineMeta`), generators (`mkHost`, `mkHomeUser`, `mkNsops`,...) and the service registry each live in their own file:
 ```nix
 # flake/data/hosts-meta.nix — pure data, built via a schema constructor
 {self, ...}: let
@@ -398,7 +398,7 @@ in {
 
 Because `self` resolves lazily, builders can reference `self.lib.hostsMeta` before that attribute "arrives" from its own file — the same laziness that lets any module reference `self.nixosModules.*` regardless of load order.
 
-**Other repositories register the same way.** snowbank registers `nixosModules.servc--*` and `lib.snow.*`; snowstack registers `nixosModules.stack--*` and a CI hook (`lib.observabilityHostChecks`). nixlab consumes them by name from the inputs, never by path: the shim re-exports snowbank's modules, the adapter imports `inputs.snowstack.nixosModules.*`, and `flake/ci/observability-integration.nix` calls `inputs.snowstack.lib.observabilityHostChecks` on real hosts.
+**Other repositories register the same way.** snowbank registers `nixosModules.servc--*` and `lib.snow.*`; snowstack registers `nixosModules.stack--*` and a CI hook (`lib.observabilityHostChecks`). nixlab consumes them by name from the inputs, never by file path: the shim re-exports snowbank's modules, the adapter imports `inputs.snowstack.nixosModules.*`, and `flake/ci/observability-integration.nix` calls `inputs.snowstack.lib.observabilityHostChecks` on real hosts.
 
 </details>
 
@@ -528,7 +528,7 @@ NixOS system accounts follow the identical shape via `mkSystemUsersForHost` / `h
                                # ProtectProc=invisible, ProtectClock, UMask=0077, ...)
   } // { Type = "simple"; ExecStart = "..."; ... };
   ```
-- **Durable data directories** — a service whose `dataDir` may sit on a separate mount gets a `<name>-permissions` oneshot from `snow.svc.mkDataDirPermissionsService` (waits for the mount, then re-applies ownership) so a late mount cannot leave it unwritable.
+- **Durable data directories** — a service whose `dataDir` may sit on a separate mount gets a `<name>-permissions` oneshot from `snow.svc.mkDataDirPermissionsService` (waits for the mount, then re-applies ownership) so late mounts do not leave it unwritable.
 - **Self-healing state** — services with a write-ahead log opt into `snow.svc.mkWalSelfHeal` (quarantine a corrupt WAL after a crash loop, with cooldown and retention) rather than hand-written recovery.
 - **Other repositories are pinned inputs, reached through one door** — nixlab never imports another repository's files by path. A tag in `flake.nix` pins each version; the shim re-exports snowbank's services; one adapter per stack imports snowstack's modules. snowbank and snowstack contain no nixlab names (a CI check fails if they appear).
 - **Single source of truth for generated aggregates** — a derived fact needed by multiple files (e.g. "which services are enabled, and what group") lives in one registry file (`policy/_service-registry.nix` here; the homepage service carries its own copy), imported by each consumer rather than recomputed.
@@ -645,7 +645,7 @@ nixlab/
 
 ### Top-Level Folder Reference
 
-Every top-level folder answers one question: *what kind of thing does a file in here become?* Check the file requirements below before adding anything new — that's what keeps the [self-registering](#self-registering-modules) pattern honest.
+Each top-level folder defines what its files become. Check the requirements below before adding files to preserve the [self-registering](#self-registering-modules) pattern.
 
 <details>
 <summary><i>(click to expand)</i></summary>
@@ -680,7 +680,7 @@ Boot/initrd/kernel-module facts and fs layout belong to a physical box, independ
 
 ### `hosts/` — NixOS system identity & composition
 
-Where a physical/logical machine becomes a bootable `nixosConfiguration` — host identity, profile selection, genuinely unique per-host config.
+where a physical or logical machine becomes a bootable `nixosConfiguration` — host identity, profile selection, genuinely unique per-host config.
 
 - **`hosts/<hostname>.nix`** — must call `self.lib.mkHost { name; modules; }`. The `hosts--<hostname>` module holds only feature toggles and truly host-unique config — never `nixlab.mainUser` or home-manager user lists (both derived from `hostsMeta`).
 - **`common/core/`** — universal, non-toggleable, imported by every host via `hosts--profl--base`. Optional content belongs in `apps/` with a real `enable` option instead.
@@ -700,7 +700,7 @@ Mirrors `hosts/` one layer down — per-user, session-scoped instead of per-host
 
 ### `modules/` — nixlab-only modules
 
-Services no longer live here: every reusable service module is in **snowbank** (`services/<name>/`). What is left is genuinely this-fleet-only (`nixos/system/cachix.nix`, the binary caches). The service-module rules moved with the services — see snowbank's README for what belongs there.
+Reusable service modules now live in **snowbank** (`services/<name>/`). This folder contains only fleet-specific modules, currently `nixos/system/cachix.nix` for binary caches. The service-module rules moved with the services — see snowbank's README for what belongs there.
 
 ### `external/` — the snowbank shim
 
@@ -724,7 +724,7 @@ Stacks themselves (compositions of reusable services) live in **snowstack**. Wha
 
 ### `sops/` — secrets
 
-Secret material must never enter the Nix store; sops-nix decrypts at activation. The wiring from encrypted file to service option needs its own home, separate from both the service module and the secret content.
+Secret material must never enter the Nix store. sops-nix decrypts it during activation. Secret wiring belongs here, separate from the service module and encrypted content.
 
 - **One `.nix` + one encrypted file (`.yaml`, or `.env` for dotenv format) per service**, named identically to the service (see [Secrets Management](#secrets-management)): usually a single `self.lib.mkNsops { … }` call.
 - Global settings (`sops.age.keyFile`) belong in `hosts/common/core/`, never in an optional `sops/*.nix` module.
@@ -755,7 +755,7 @@ Self-contained, single-purpose flake outputs with no cross-folder dependencies a
 <summary><i>(click to collapse)</i></summary>
 <p></p>
 
-Monitoring — Prometheus, Alertmanager, ntfy, Loki, Alloy, Grafana, exporters, a maintenance log, ~60 alerts with runbooks — is **not part of this repository**. The *services* are ordinary snowbank services (`snow.services.prometheus`, `.loki`, `.grafana`, `.alertmanager`, `.ntfy`, `.alloy`, `.host-exporters`, `.maintenance-log`, `.state-backup`); the *stack* that wires them together — datasources, scrape jobs, alert routing, the maintenance alerts, dashboards, runbooks — is `stacks/observability/` in **[Temhr/snowstack](https://github.com/Temhr/snowstack)**. nixlab pins both by tag and adds three things of its own: an adapter, secrets wiring, and policy.
+Monitoring — Prometheus, Alertmanager, ntfy, Loki, Alloy, Grafana, exporters, a maintenance log, ~60 alerts with runbooks — lives outside this repository. The *services* are ordinary snowbank services (`snow.services.prometheus`, `.loki`, `.grafana`, `.alertmanager`, `.ntfy`, `.alloy`, `.host-exporters`, `.maintenance-log`, `.state-backup`); the *stack* that wires them together — datasources, scrape jobs, alert routing, the maintenance alerts, dashboards, runbooks — is `stacks/observability/` in **[Temhr/snowstack](https://github.com/Temhr/snowstack)**. nixlab pins both by tag and adds three things of its own: an adapter, secrets wiring, and policy.
 
 ```
  snowbank (services)               snowstack (stack)                          nixlab
@@ -826,7 +826,7 @@ nix flake check                                                        # include
 **Upgrading it**
 1. Read `stacks/observability/CHANGELOG.md` in snowstack for the new tag (breaking changes are listed there), and snowbank's `CHANGELOG.md` if the services changed.
 2. Change the tag in `flake.nix` (snowbank first if both moved), then `nix flake lock`. Check there is one snowbank revision: `jq '[.nodes|to_entries[]|select(.key|startswith("snowbank"))]|length' flake.lock` prints `1`.
-3. `nix flake check`, then `nix run .#build-all`.
+3. `nix flake check`, then `nix run.#build-all`.
 4. Deploy to **one** host first (see [Deployment & Automation](#deployment--automation) for how to keep the timers from interfering), run `mon-check`, soak, then merge.
 
 **Adding things.** A host-specific scrape target: `snow.services.prometheus.extraScrapeConfigs`. A receiver: `snow.services.alertmanager.receivers`. A new alert, dashboard or runbook that is generic belongs in snowstack (`stacks/observability/docs/development/extending.md` is the guide); anything specific to this fleet stays here, in policy or a host file.
@@ -862,7 +862,7 @@ What follows from that:
   # hosts/<canary>.nix, on the branch only — never merge
   snow.services.fleet-gitops.pause = true;
   ```
-  then, on that host: `sudo systemctl stop fleet-gitops-pull.timer flake-update.timer nixos-upgrade.timer`, `git fetch && git switch <branch>`, `sudo nixos-rebuild switch --flake .#$(hostname)`, run `mon-check`, and afterwards switch back to `main` and rebuild (that turns the timers back on). The branch must pin **tagged** snowbank/snowstack versions, because the host builds from GitHub, not from your workstation.
+  then, on that host: `sudo systemctl stop fleet-gitops-pull.timer flake-update.timer nixos-upgrade.timer`, `git fetch && git switch <branch>`, `sudo nixos-rebuild switch --flake.#$(hostname)`, run `mon-check`, and afterwards switch back to `main` and rebuild (that turns the timers back on). The branch must pin **tagged** snowbank/snowstack versions, because the host builds from GitHub, not from your workstation.
 - **Comparing two builds across midnight** also compares whatever `flake-update` pushed in between (nixpkgs moves). For parity checks, evaluate both sides from the same commit's lock.
 
 </details>
@@ -1145,7 +1145,7 @@ A service is **two things in two places**: the *module* (generic, in snowbank) a
   };
 }
 ```
-Then, in snowbank: add `<service> = ["servc--<service>"];` to `groups` in `flake/ci/harness.nix`, run `nix build .#checks.x86_64-linux.harness-<service>`, commit, tag a new version, push. The module must not mention `nixlab`, read `specialArgs`, or import another service.
+Then, in snowbank: add `<service> = ["servc--<service>"];` to `groups` in `flake/ci/harness.nix`, run `nix build.#checks.x86_64-linux.harness-<service>`, commit, tag a new version, push. The module must not mention `nixlab`, read `specialArgs`, or import another service.
 
 #### 2. Give it this fleet's values — `policy/`
 
@@ -1263,12 +1263,12 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel $NIXFLAGS
 
 Never move or re-use a tag; a bad release gets a new patch version.
 
-**Parity check** — a refactor must not change what a host builds:
+**Parity check** — A refactor must preserve each host's build:
 ```bash
 nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath    # before, on main
 nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath    # after; identical = no change
 ```
-For changes that are *meant* to alter things, compare unit files, firewall ports, `systemd.timers`, `sops.secrets` and users (`nix eval --json` on those attributes) and explain every difference.
+For intentional changes, compare unit files, firewall ports, `systemd.timers`, `sops.secrets` and users (`nix eval --json` on those attributes) and explain each difference.
 
 **Rollback** — `git revert -m 1 <merge commit>` on `main` restores the previous pins; the last-resort tags `pre-three-repo` exist in nixlab and the archived observability repository.
 
@@ -1283,5 +1283,3 @@ For changes that are *meant* to alter things, compare unit files, firewall ports
 - [Vimjoyer](https://www.youtube.com/@vimjoyer) — Educational video series
 - The NixOS community for extensive documentation and support
 - Little, by little, by a lot: rewritten almost entirely with Claude
-
-

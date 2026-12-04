@@ -14,7 +14,6 @@
       upgrade.operation = o "boot";
       upgrade.reboot = o true;
       update.push = o true;
-      pull.unitName = o "fleet-gitops-pull";
       pull.description = o "Hourly nixlab git pull (system service)";
       pull.timerDescription = o "Run git pull every hour";
     };
