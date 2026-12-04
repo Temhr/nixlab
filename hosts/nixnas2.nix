@@ -7,8 +7,6 @@
       # Host config
       self.nixosModules.hosts--nixnas2
       self.nixosModules.hosts--profl--base
-      self.nixosModules.hosts--core--journald
-      self.nixosModules.hosts--core--nix
       self.nixosModules.hosts--profl--nas
       # Services
       self.nixosModules.servc--syncthing
