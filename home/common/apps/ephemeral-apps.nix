@@ -53,6 +53,18 @@
         Categories=AudioVideo;Video;AudioVideoEditing;Ephemeral-App;
       '';
 
+      ## discord master
+      ".local/share/applications/discord-master.desktop".text = ''
+        [Desktop Entry]
+        Name=Discord (master) ⚡ 🫨
+        Comment=All-in-one cross-platform voice and text chat for gamers
+        Exec=bash -c "NIXPKGS_ALLOW_UNFREE=1 nix run --impure master#discord & disown"
+        Icon=discord
+        Terminal=false
+        Type=Application
+        Categories=AudioVideo;Network;Video;Ephemeral-App;
+      '';
+
       ## discord
       ".local/share/applications/discord.desktop".text = ''
         [Desktop Entry]
