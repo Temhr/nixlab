@@ -58,7 +58,7 @@
         [Desktop Entry]
         Name=Discord (master) ⚡ 🫨
         Comment=All-in-one cross-platform voice and text chat for gamers
-        Exec=bash -c "NIXPKGS_ALLOW_UNFREE=1 nix run --impure master#discord & disown"
+        Exec=bash -c "NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs-master#discord & disown"
         Icon=discord
         Terminal=false
         Type=Application
