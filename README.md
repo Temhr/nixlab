@@ -64,16 +64,16 @@ Initially adapted from [Misterio77's nix-starter-configs](https://github.com/Mis
   - **flake.lock** — pinned exact revisions of all inputs
 - **Modules** — self-contained files declaring options/config; the NixOS/home-manager module system merges them into one final config
 - **Overlays** — `final: prev: {...}` functions that extend/override a nixpkgs instance
-- **Priority / `mkDefault` / `mkForce`** — options carry an implicit priority, lower wins: plain `= value;` = 100, `lib.mkDefault` = 1000 (easily overridden), `lib.mkForce` = 50 (hard to override). nixlab uses this deliberately to build precedence chains (see [Coupling Principles](#coupling-principles)) instead of relying on file-load order.
-  - **Input `follows`** — `inputs.x.inputs.nixpkgs.follows = "nixpkgs"` makes a dependency reuse *your* copy of an input instead of locking its own; it is how three repositories end up with exactly one nixpkgs and one snowbank revision
-  - **`--override-input name path:/dir`** — builds against a local checkout instead of the pinned tag, without touching `flake.lock`; the development loop across repositories
+- **Priority `mkDefault` / `mkForce`** — implicit priority, lower wins: plain `= value;` = 100, `lib.mkDefault` = 1000, `lib.mkForce` = 50
+- **Input `follows`** — `inputs.x.inputs.nixpkgs.follows = "nixpkgs"` makes a dependency reuse a copy of input, instead of its own
+  - **`--override-input name path:/dir`** — builds against a local checkout instead of pinned tag, nor touching `flake.lock`
 
 </details>
 
 ---
 ## Architecture at a Glance
 
-Three independent metadata axes describe what exists: hardware, hosts, and users. Three builder functions turn that metadata into configuration. Each metadata, builder, or module file registers its own output; no central list is needed.
+Three independent metadata describes what exists: hardware, hosts, and users; then three builder functions turn it into configuration.
 
 ```
                               flake.nix
@@ -105,17 +105,17 @@ Three repositories form a **one-way dependency chain**:
 
 | Repository | Holds | May know about | Must never contain |
 |---|---|---|---|
-| **nixlab** (this repo) | hosts, hardware, users, secrets wiring (`sops/`), **policy** (`policy/`), adapters (`stacks/`), overlays, desktop and app modules | everything below it | — |
-| **[snowstack](https://github.com/Temhr/snowstack)** | *stacks*: compositions of snowbank services behind one option surface (`stacks/observability/`) | snowbank | the word `nixlab`, host metadata, secrets-manager modules |
-| **[snowbank](https://github.com/Temhr/snowbank)** | every reusable service module (`services/<name>/`, registered as `servc--<name>`, options under `snow.services.<name>`), the shared helper library (`snow.svc`), the test harness | nixpkgs (one documented exception: Hermes's upstream flake) | `nixlab`/`snowstack` names, `specialArgs` reads, `config.nixlab.*`, secrets managers, one service importing another |
+| **nixlab** | hosts, hardware, users, secrets wiring, policy, repo adapters, overlays, desktop and app modules | everything below it | — |
+| **[snowstack](https://github.com/Temhr/snowstack)** | *stacks*: compositions of snowbank services behind one option surface | snowbank | host metadata, secrets-manager modules |
+| **[snowbank](https://github.com/Temhr/snowbank)** | every reusable service module, shared helper library (`snow.svc`), test harness | nixpkgs, other pkg flakes) | upstream repos, `specialArgs` reads, `config.nixlab.*`, secrets managers, one service importing another |
 
 ```
- snowbank                              snowstack                           nixlab (this repo)
- ────────────────────────────          ───────────────────────────         ────────────────────────────────────────────
- services/<name>/  servc--<name> ─────► stacks/observability                external/services.nix  (shim: re-exports servc--*)
- core/  (snow.svc helpers)               stack--observability  ◄────────    stacks/observability-nixlab.nix  (adapter)
- flake/ci/harness.nix                    wires snowbank services            policy/  (your values for every service)
-                                                                            sops/  hosts/  home/  hardware/  flake/data/
+ snowbank                          snowstack         nixlab
+ ────────────────────────────      ──────────────    ────────────────────────────
+ services/<name>/ servc--<name> ─► stacks/<stack>    external/services.nix (shim)
+ core/ (snow.svc helpers)          stack--<stack> ◄─ stacks/<stack>.nix (adapter)
+ flake/ci/harness.nix              wires snowbank    policy/ (service values) 
+                                   services          sops/ flake/data/ ...
 ```
 
 How nixlab connects these pieces:
