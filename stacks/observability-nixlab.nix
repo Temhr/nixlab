@@ -25,7 +25,7 @@
       integrations.nvidia.enable = lib.mkDefault (builtins.elem "nvidia" config.services.xserver.videoDrivers);
     };
     snow.services.prometheus.maintenance.alerts.features.zfsMembers = lib.mkDefault true;
-    snow.services.grafana.timersRegex = lib.mkDefault "nixos-upgrade.timer|flake-update.timer|backup-home.timer|nixlab-gpull.timer|nix-gc.timer";
+    snow.services.grafana.timersRegex = lib.mkDefault "nixos-upgrade.timer|flake-update.timer|backup-home.timer|fleet-gitops-pull.timer|nix-gc.timer";
 
     snow.services.alertmanager.secretsFile = lib.mkDefault ../sops/alertmanager.env;
     snow.services.grafana.secretsFile = lib.mkDefault ../sops/grafana.yaml;
