@@ -151,11 +151,11 @@ Each contributing file registers an output under its own name. Relative-paths ar
 | Mechanism | How it works |
 |---|---|
 | **Discovery** | [import-tree](https://github.com/vic/import-tree) walks each top-level directory (`flake/`, `hosts/`, `home/`, ...) and evaluates every `.nix` file **ignoring `_`-prefixed**. No hard-coded pathing — see [Entry Point & Orchestration Files](#entry-point--orchestration-files). |
-| **Registration** | Each file assigns into `flake.nixosModules.<name>`, `flake.homeModules.<name>`, or `flake.lib.<name>` — all declared as mergeable options (`lazyAttrsOf raw`, in `flake/schema/options.nix`), so [flake-parts](https://github.com/hercules-ci/flake-parts) deep-merges every contribution into one attrset. |
-| **Consumption** | Other files reference results only by registered name (`self.nixosModules.foo`, `self.lib.bar`) — never by path. Since `self` resolves lazily, this works regardless of tree position or evaluation order — see [Self-Registration in Practice](#self-registration-in-practice). |
-| **The contract** | Nothing is wired by path, so a file can move anywhere without breaking its dependents, as long as its registered name stays the same. |
+| **Registration** | Each file assigns into `flake.nixosModules.<name>`, `flake.homeModules.<name>`, or `flake.lib.<name>` — all declared as mergeable options in `flake/schema/options.nix`, so [flake-parts](https://github.com/hercules-ci/flake-parts) deep-merges each into one attrset. |
+| **Consumption** | Now possible to reference results by registered name (`self.nixosModules.foo`, `self.lib.bar`), which resolves lazily due to `self.`. — see [Self-Registration in Practice](#self-registration-in-practice). |
+| **The contract** | Nothing is wired by hard-coded path. As long as registered name stays the same, files can live anywhere without breaking its dependents. |
 
-The same pattern applies to configuration modules (`nixosModules` and `homeModules`) and metadata or library functions (`flake.lib`).
+The same pattern applies to configuration modules (`nixosModules` and `homeModules`), metadata or library functions (`flake.lib`), every file except those encapsulated by `_underscores`.
 
 
 ### The Dendritic Pattern
