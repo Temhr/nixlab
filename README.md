@@ -132,10 +132,10 @@ How nixlab connects these pieces:
 | It is… | It goes in |
 |---|---|
 | a new self-hosted service that anyone could run | **snowbank** `services/<name>/` |
-| several services that must be wired together behind one switch | **snowstack** `stacks/<id>/` |
+| several services wired together behind one switch | **snowstack** `stacks/<id>/` |
 | a value, port, path, user, or package choice | **nixlab** `policy/` (or host/profile file) |
-| anything that reads host metadata, secrets, or `config.nixlab.*` | **nixlab** |
 | a host, user, or machine | **nixlab** `flake/data/` + `hosts/`/`home/`/`hardware/` |
+| anything that reads host metadata, secrets, or `config.nixlab.*` | **nixlab** |
 
 see [Working Across the Three Repositories](#working-across-the-three-repositories).
 
