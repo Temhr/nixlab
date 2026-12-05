@@ -5,7 +5,7 @@ Modular NixOS configuration for laptops, desktops, and homelab servers. It uses 
 -  **[snowstack](https://github.com/Temhr/snowstack)** provides service stacks, including observability 
 -  **<ins>nixlab</ins>** defines both the *fleet*: hosts, hardware, users, secrets wiring; and the *policy* governing shared-services.
 
-New here? [Architecture at a Glance](#architecture-at-a-glance) for an overview, [The Repositories](#the-repositories) for their responsibilities, and [Core Concepts](#core-concepts) for concepts used in this README. [Observability](#observability-snowstack--snowbank) explains monitoring integration; [Deployment & Automation](#deployment--automation) explains how changes reach hosts.
+New here? [Architecture at a Glance](#architecture-at-a-glance) for an overview, [The Repositories](#the-repositories) for their responsibilities, [Core Concepts](#core-concepts) for this README, [Observability](#observability-snowstack--snowbank) covers monitoring integration, [Deployment & Automation](#deployment--automation) explains how changes propagate to hosts.
 
 Initially adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with ideas from [EmergentMind](https://www.youtube.com/@Emergent_Mind), and [Vimjoyer](https://www.youtube.com/@vimjoyer); then rewritten almost entirely with Claude.
 
