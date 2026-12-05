@@ -64,7 +64,7 @@ Initially adapted from [Misterio77's nix-starter-configs](https://github.com/Mis
   - **flake.lock** — pinned exact revisions of all inputs
 - **Modules** — self-contained files declaring options/config; the NixOS/home-manager module system merges them into one final config
 - **Overlays** — `final: prev: {...}` functions that extend/override a nixpkgs instance
-- **Priority `mkDefault` / `mkForce`** — implicit priority, lower wins: plain `= value;` = 100, `lib.mkDefault` = 1000, `lib.mkForce` = 50
+- **Priority `mkDefault` / `mkForce`** — set integer or implicit enum, lower values win: `lib.mkDefault` = 1000, `lib.mkForce` = 50
 - **Input `follows`** — `inputs.x.inputs.nixpkgs.follows = "nixpkgs"` makes a dependency reuse a copy of input, instead of its own
   - **`--override-input name path:/dir`** — builds against a local checkout instead of pinned tag, nor touching `flake.lock`
 
