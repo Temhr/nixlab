@@ -122,9 +122,9 @@ How nixlab connects these pieces:
 
 | Piece | File(s) | What it does |
 |---|---|---|
-| **Shim** | `external/services.nix` | Re-exports every `servc--*` module of the pinned snowbank as `self.nixosModules.servc--*`, so a host file imports a service the same way whether it lives here or in snowbank |
-| **Policy** | `policy/*.nix` (`systm--policy--*`) | Fleet-wide values for shared services: default ports, the main user, host addresses, fleet timers, and package choices. Each module sets options **only when the corresponding service module is present on the host** (checked through `options`), so profiles can import policy modules broadly |
-| **Adapter** | `stacks/observability.nix` | Translates facts (host metadata, the service registry, encrypted files) into the observability stack's option surface |
+| **Shim** | `external/services.nix` | Re-exports every `servc--*` module of snowbank as `self.nixosModules.servc--*`, so the host file imports these services as local |
+| **Policy** | `policy/*.nix` (`systm--policy--*`) | Fleet-wide values for shared services: default ports, the main user, host addresses, fleet timers, and package choices. Sets options for service modules, imported by the host or profiles |
+| **Adapter** | `stacks/<stack>.nix` | Translates facts (host metadata, the service registry, encrypted files) into stack's option surface |
 | **Secrets** | `sops/` | sops-nix wiring stays here: no shared repository references a secrets manager |
 
 **Where does a new thing go?**
