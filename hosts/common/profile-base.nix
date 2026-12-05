@@ -34,7 +34,7 @@
       self.nixosModules.servc--fleet-gitops
       self.nixosModules.systm--policy--fleet
       self.nixosModules.nsops--ssh-keys
-      self.nixosModules.stack--observability-nixlab
+      self.nixosModules.stack--observability
     ];
 
     ## Shared system-wide default user option

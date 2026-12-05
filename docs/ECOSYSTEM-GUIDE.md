@@ -205,7 +205,7 @@ nixlab/
 ├── policy/                   # systm--policy--* modules + registry.nix/_service-registry.nix
 ├── hardware/  hosts/  home/  # hardw--*, hosts--*, home--* modules; hosts/common/{core,desktop,apps,automation,hardware,profile-*.nix}
 ├── modules/nixos/system/cachix.nix   # nixlab-only modules left
-├── stacks/                   # observability-nixlab.nix (adapter), agent-infra.nix (local, unfinished)
+├── stacks/                   # observability.nix (adapter), agent-infra.nix (local, unfinished)
 ├── sops/                     # nsops--* wiring + encrypted files (<service>.yaml|.env)
 ├── overlays/ shells/ cachix/ pkgs/ lib/ bin/ docs/
 ```
@@ -251,7 +251,7 @@ nixlab/
 Every assignment is guarded: `lib.optionalAttrs (lib.hasAttrByPath ["snow" "services" "<name>"] options) { … }`.
 
 ### 6.5 Adapter and secrets
-- **Adapter** `stacks/observability-nixlab.nix` (module `stack--observability-nixlab`; imported by `hosts--profl--base`): the only nixlab file that imports `inputs.snowstack.nixosModules.*`. It translates `hostMeta.address/gateway` → `publicHost/probes.gateway` (`mkDefault`), the service registry → `probes.tcpTargets`, encrypted files → `secretsFile` of the two `nsops--observability-*` modules, `mainUser` → `extraUsers` of loki/grafana/alloy/ntfy/prometheus (plain lists).
+- **Adapter** `stacks/observability.nix` (module `stack--observability`; imported by `hosts--profl--base`): the only nixlab file that imports `inputs.snowstack.nixosModules.*`. It translates `hostMeta.address/gateway` → `publicHost/probes.gateway` (`mkDefault`), the service registry → `probes.tcpTargets`, encrypted files → `secretsFile` of the two `nsops--observability-*` modules, `mainUser` → `extraUsers` of loki/grafana/alloy/ntfy/prometheus (plain lists).
 - **Secrets** `sops/<service>.nix` + encrypted `<service>.yaml|.env`; most are one `self.lib.mkNsops { service; module; file; secret; target; restartUnits; [ownerOption|owner]; [groupOption|group]; [format]; [mode]; }`. Files with a different shape (several secrets, owner from another module, `home-assistant`, `bookstack`, `wifi-hotspot`, `hermes`, `node-red`, `matrix`) are written out by hand. `sops.age.keyFile` is set globally in `hosts--core--sops`.
 
 ### 6.6 Convenience commands (aliases on hosts)

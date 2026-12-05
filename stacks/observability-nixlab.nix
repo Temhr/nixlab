@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosModules.stack--observability-nixlab = {
+  flake.nixosModules.stack--observability = {
     config,
     lib,
     hostMeta ? {},

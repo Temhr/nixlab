@@ -124,7 +124,7 @@ How nixlab connects these pieces:
 |---|---|---|
 | **Shim** | `external/services.nix` | Re-exports every `servc--*` module of the pinned snowbank as `self.nixosModules.servc--*`, so a host file imports a service the same way whether it lives here or in snowbank |
 | **Policy** | `policy/*.nix` (`systm--policy--*`) | Fleet-wide values for shared services: default ports, the main user, host addresses, fleet timers, and package choices. Each module sets options **only when the corresponding service module is present on the host** (checked through `options`), so profiles can import policy modules broadly |
-| **Adapter** | `stacks/observability-nixlab.nix` | Translates nixlab facts (host metadata, the service registry, encrypted files) into the observability stack's option surface |
+| **Adapter** | `stacks/observability.nix` | Translates facts (host metadata, the service registry, encrypted files) into the observability stack's option surface |
 | **Secrets** | `sops/` | sops-nix wiring stays here: no shared repository references a secrets manager |
 
 **Where does a new thing go?**
@@ -435,7 +435,7 @@ NixOS modules register under `flake.nixosModules`; home-manager modules register
 | `home--shell--` | Shell/dotfile modules |
 | `nsops--<service>` | sops-nix secret wiring for a service (nixlab's own; built with `mkNsops` where the shape is common). The two observability ones are `nsops--observability-alertmanager` / `-grafana` |
 | `servc--<name>` | **From snowbank**, re-exported by `external/services.nix`. Atomic services, no knowledge of siblings or of nixlab (e.g. `servc--glance`, `servc--ollama`, `servc--fleet-gitops`, `servc--prometheus`) |
-| `stack--<name>` | Adapters and local stacks in `stacks/` (`stack--observability-nixlab`, `stack--agent-infra`). snowstack's own `stack--observability` is imported by the adapter, never by a host |
+| `stack--<name>` | Adapters and local stacks in `stacks/` (`stack--observability`, `stack--agent-infra`). snowstack's own `stack--observability` is imported by the adapter, never by a host |
 | `systm--` | Cross-cutting nixlab modules: `systm--policy--*` (see [Policy](#policy)) and small helpers (`systm--cachix`) |
 
 ```
@@ -444,7 +444,7 @@ NixOS modules register under `flake.nixosModules`; home-manager modules register
 │   ├───nixace, nixnas1, nixnas2, nixsun, nixtop, nixvat, nixzen
 ├───nixosModules
 │   ├───hardw--zb17g4-p5, hardw--profl--workstation-nvidia, hosts--nixace, servc--glance (from snowbank),
-│   │   nsops--glance, systm--policy--ports, stack--observability-nixlab, ...
+│   │   nsops--glance, systm--policy--ports, stack--observability, ...
 ├───homeModules
 │   ├───home--profl--base, home--profl--desktop, home--core--config-git, home--apps--browsers, ...
 ```
@@ -455,7 +455,7 @@ NixOS modules register under `flake.nixosModules`; home-manager modules register
 |---|---|---|---|
 | Hardware | *(function)* `mkHardwareProfile "<machine>"` | Universal fs layout, per-machine boot/initrd/kernel facts from `hardwareMeta`, CPU microcode | Called directly by each machine file |
 | Hardware | `hardw--profl--workstation-nvidia` | nvidia driver + local `/data` mount + mirror-peer NFS mounts | The 5 nvidia-equipped workstation/laptop machines |
-| NixOS | `hosts--profl--base` | Boot loader, networking, nix settings, ssh, sops, the **policy modules**, the fleet-gitops service, the homepage service, the observability adapter (`stack--observability-nixlab`), home-manager wiring, fleet automation timers | Every host |
+| NixOS | `hosts--profl--base` | Boot loader, networking, nix settings, ssh, sops, the **policy modules**, the fleet-gitops service, the homepage service, the observability adapter (`stack--observability`), home-manager wiring, fleet automation timers | Every host |
 | NixOS | `hosts--profl--desktop` | Dev/gaming/media/productivity/virtualization toggles, desktop-only concerns, `systm--policy--desktop` | Desktop/laptop hosts |
 | NixOS | `hosts--profl--nas` | NAS-specific automation (phone media backup), `systm--policy--nas` | NAS hosts |
 | Home-manager | `home--profl--base` | git, ssh, fastfetch, XDG folders, ephemeral-app launchers, bash shell integration | Every user |
@@ -620,7 +620,7 @@ nixlab/
 │   └── nixos/system/cachix.nix        # binary caches
 │
 ├── stacks/                            # stack--* — adapters and local stacks
-│   ├── observability-nixlab.nix       # adapter: nixlab facts → snowstack's observability options
+│   ├── observability.nix              # adapter: nixlab facts → snowstack's observability options
 │   └── agent-infra.nix                # local, unfinished (see the file's own header)
 │
 ├── sops/                              # Centralized secrets management
@@ -717,7 +717,7 @@ See [Policy](#policy). Files here **set options but never declare them or define
 
 Reusable service stacks live in **snowstack**. nixlab retains only the following:
 
-**An adapter** (`stack--<name>-nixlab`, today `observability-nixlab.nix`):
+**An adapter** (`stack--<name>-nixlab`, today `observability.nix`):
 1. It is the **only** nixlab file that imports stack modules (`inputs.snowstack.nixosModules.*`).
 2. It only *translates*: host metadata, the service registry, `nixlab.mainUser`, and encrypted-file paths into the stack's public options. It contains no service logic or duplicated wiring.
 3. Former option defaults use `lib.mkDefault`. Lists that must merge, such as `extraUsers`, use plain assignments; a `mkDefault` list is discarded when a host supplies its own value.
@@ -763,13 +763,13 @@ Monitoring is **maintained outside this repository**. It includes Prometheus, Al
 ```
  snowbank (services)               snowstack (stack)                          nixlab
  ───────────────────               ───────────────────────────────            ──────────────────────────────────────────────
- servc--prometheus, -loki, …  ◄──  stack--observability (aggregator)  ◄───    stacks/observability-nixlab.nix  (adapter: facts → options)
+ servc--prometheus, -loki, …  ◄──  stack--observability (aggregator)  ◄───    stacks/observability.nix  (adapter: facts → options)
                                    lib.observabilityHostChecks        ◄───    flake/ci/observability-integration.nix  (CI on real hosts)
                                                                               policy/base.nix, policy/roles.nix  (fleet policy)
                                    (test stand-ins for secrets only)  ◄───    sops/observability-alertmanager.nix, -grafana.nix
 ```
 
-**The adapter** (`stacks/observability-nixlab.nix`, registered as `stack--observability-nixlab` and imported by `hosts--profl--base`) translates only these nixlab-specific values:
+**The adapter** (`stacks/observability.nix`, registered as `stack--observability` and imported by `hosts--profl--base`) translates only these nixlab-specific values:
 
 | nixlab fact | Becomes |
 |---|---|
