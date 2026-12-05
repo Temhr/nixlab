@@ -164,19 +164,19 @@ Machines are assembled from capabilities: **Features → Profiles → Hosts**. T
 
 1. **Feature Modules** — standalone services (external repos), secrets wiring (`sops/`), and modules grouped by shared behaviour (`hosts/common/{core,desktop,apps,automation,hardware}` and `home/common/{core,apps,shell}`)
 2. **Policy and stack adapters** — `policy/` holds this fleet's shared-service values. `stacks/` contains *adapters* which translate nixlab data (host metadata, service registry, and encrypted-file paths) into a **snowstack** interface
-3. **Profiles** — role-based bundles of the above **feature modules**, **policies**, and **stack adapters** (`profile-base`, `profile-desktop`, `profile-nas`). — see [Module Naming & Profile Composition](#module-naming--profile-composition)
+3. **Profiles** — role-based bundles of the above (`profile-base`, `profile-desktop`, `profile-nas`). — see [Module Naming & Profile Composition](#module-naming--profile-composition)
 4. **Host / User manifest** — `flake/data/hosts-meta.nix` and `users-meta.nix` select profiles through metadata; while a thin config file handles genuinely unique selections; see [Three-Axis Metadata](#three-axis-metadata-hardware-hosts--users)
 5. **Final outputs** — the [Builder Functions](#builder-functions) generate `nixosConfigurations.<hostname>` and `home-manager.users.<username>`, wiring overlays, secrets, and cross-host metadata automatically
 
 ### Three-Axis Metadata: Hardware, Hosts & Users
 
-Physical hardware, host identity, and user identity are independent axes; none is embedded in another. Users can be assigned to any host (for example, `temhr` on `nixace`, `temhr` and `guest` on `nixvat`, or `guest` and `rhmet` on `nixsun`). A hardware profile such as `workstation-nvidia` can also serve multiple machines. Neither requires per-combination boilerplate.
+Physical hardware, host identity, and user identity are independent axes; none is embedded in another. Any user can be assigned to any host; a hardware profile (`workstation-nvidia`) can serve multiple machines.
 
 | Axis | Question | Lives in | Built via | Independent of |
 |---|---|---|---|---|
-| `hardwareMeta` | What is this physical box? | `flake/data/hardware-meta.nix` | `mkMachineMeta` (`flake/schema/hardware.nix`) | hostname, users |
-| `hostsMeta` | Which network identity, which users? | `flake/data/hosts-meta.nix` | `mkHostMeta` (`flake/schema/hosts.nix`) | physical hardware |
-| `usersMeta` | Who, independent of machine? | `flake/data/users-meta.nix` | plain attrset (validated by option decls) | hostname, hardware |
+| `hardwareMeta` | What, is this physical machine? | `flake/data/hardware-meta.nix` | `mkMachineMeta` (`flake/schema/hardware.nix`) | hostname, users |
+| `hostsMeta` | Which, matching network + user identity? | `flake/data/hosts-meta.nix` | `mkHostMeta` (`flake/schema/hosts.nix`) | physical hardware |
+| `usersMeta` | Who, is each user? | `flake/data/users-meta.nix` | plain attrset (validated by option decls) | hostname, hardware |
 
 **`hardwareMeta`** — keyed by **machine name**, not hostname (see [Module Naming & Profile Composition](#module-naming--profile-composition) for why those differ):
 ```nix
