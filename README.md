@@ -160,12 +160,12 @@ The same pattern applies to configuration modules (`nixosModules` and `homeModul
 
 ### The Dendritic Pattern
 
-Machines are assembled from capabilities, not configured individually: **Features → Profiles → Hosts**, from general to specific. The guiding question is: *which features does this machine need?* The same model applies to NixOS and home-manager.
+Machines are assembled from capabilities: **Features → Profiles → Hosts**. The guiding questions are: 1. *Which features does this profile need?* 2. *What profiles match this machine's roles?*
 
-1. **Feature Modules** — standalone services (snowbank `services/`, exposed through the shim), secrets wiring (`sops/`), and modules grouped by shared behaviour (`hosts/common/{core,desktop,apps,automation,hardware}` and `home/common/{core,apps,shell}`)
-2. **Policy, stacks, and adapters** — `policy/` holds this fleet's shared-service values. `stacks/` contains (a) *adapters*, which translate nixlab data (host metadata, service registry, and encrypted-file paths) into a **snowstack** interface such as observability, and (b) *local stacks*, which bundle services specific to this fleet (`agent-infra.nix`, unfinished)
-3. **Profiles** — role-based bundles of feature modules, policy, and stacks (`profile-base`, `profile-desktop`, `profile-nas`). They are mirrored across `hosts/common/` and `home/common/`; see [Module Naming & Profile Composition](#module-naming--profile-composition)
-4. **Host / User manifest** — `flake/data/hosts-meta.nix` and `users-meta.nix` select profiles through metadata. A thin per-host file handles genuinely unique selections; see [Three-Axis Metadata](#three-axis-metadata-hardware-hosts--users)
+1. **Feature Modules** — standalone services (external repos), secrets wiring (`sops/`), and modules grouped by shared behaviour (`hosts/common/{core,desktop,apps,automation,hardware}` and `home/common/{core,apps,shell}`)
+2. **Policy and stack adapters** — `policy/` holds this fleet's shared-service values. `stacks/` contains *adapters* which translate nixlab data (host metadata, service registry, and encrypted-file paths) into a **snowstack** interface
+3. **Profiles** — role-based bundles of the above **feature modules**, **policies**, and **stack adapters** (`profile-base`, `profile-desktop`, `profile-nas`). — see [Module Naming & Profile Composition](#module-naming--profile-composition)
+4. **Host / User manifest** — `flake/data/hosts-meta.nix` and `users-meta.nix` select profiles through metadata; while a thin config file handles genuinely unique selections; see [Three-Axis Metadata](#three-axis-metadata-hardware-hosts--users)
 5. **Final outputs** — the [Builder Functions](#builder-functions) generate `nixosConfigurations.<hostname>` and `home-manager.users.<username>`, wiring overlays, secrets, and cross-host metadata automatically
 
 ### Three-Axis Metadata: Hardware, Hosts & Users
