@@ -1,17 +1,20 @@
 # nixlab
 
-Modular NixOS configuration for laptops, desktops, and homelab servers. It uses the **Dendritic Pattern** with **flake-parts**: each file registers its own outputs, including metadata and library functions. Reusable components live in two sibling repositories: **[snowbank](https://github.com/Temhr/snowbank)** provides service modules and shared helpers, while **[snowstack](https://github.com/Temhr/snowstack)** provides service stacks, including observability. nixlab pins both by tag and defines the *fleet*: hosts, hardware, users, secrets wiring, and the *policy* governing shared-service configuration.
+Modular NixOS configuration for laptops, desktops, and homelab servers. It uses the **Dendritic Pattern** with **flake-parts**: each file registers its own outputs, including metadata and library functions. Reusable components live in two sibling repositories: 
+-  **[snowbank](https://github.com/Temhr/snowbank)** provides service modules and shared helpers
+-  **[snowstack](https://github.com/Temhr/snowstack)** provides service stacks, including observability 
+-  **<ins>nixlab</ins>** defines both the *fleet*: hosts, hardware, users, secrets wiring; and the *policy* governing shared-services.
 
-New here? Start with [Architecture at a Glance](#architecture-at-a-glance) for a quick overview, [The Three Repositories](#the-three-repositories) for repository responsibilities, and [Core Concepts](#core-concepts) for the concepts used throughout this README. Monitoring lives in snowstack and uses services from snowbank. [Observability](#observability-snowstack--snowbank) explains how nixlab integrates the stack; [Deployment & Automation](#deployment--automation) explains how changes reach hosts.
+New here? [Architecture at a Glance](#architecture-at-a-glance) for an overview, [The Repositories](#the-repositories) for their responsibilities, and [Core Concepts](#core-concepts) for concepts used in this README. [Observability](#observability-snowstack--snowbank) explains monitoring integration; [Deployment & Automation](#deployment--automation) explains how changes reach hosts.
 
-Adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with ideas from [EmergentMind](https://www.youtube.com/@EmergentMind), [Vimjoyer](https://www.youtube.com/@vimjoyer), and the NixOS community. Rewritten almost entirely with Claude.
+Initially adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with ideas from [EmergentMind](https://www.youtube.com/@Emergent_Mind), and [Vimjoyer](https://www.youtube.com/@vimjoyer); then rewritten almost entirely with Claude.
 
 ---
 
 **Table of Contents**
 - [Nix Ecosystem Terminology](#nix-ecosystem-terminology)
 - [Architecture at a Glance](#architecture-at-a-glance)
-- [The Three Repositories](#the-three-repositories)
+- [The Repositories](#the-repositories)
 - [Core Concepts](#core-concepts)
   - [Self-Registering Modules](#self-registering-modules)
   - [The Dendritic Pattern](#the-dendritic-pattern)
@@ -91,9 +94,9 @@ Three independent metadata axes describe what exists: hardware, hosts, and users
 [Core Concepts](#core-concepts) explains the ideas behind this diagram. [Architecture & Import Flow](#architecture--import-flow) traces the same architecture file by file.
 
 ---
-## The Three Repositories
+## The Repositories
 
-The three repositories form a **one-way dependency chain**:
+Three repositories form a **one-way dependency chain**:
 
 ```
    nixlab  ───pins───►  snowstack  ───pins───►  snowbank  ───pins───►  nixpkgs
