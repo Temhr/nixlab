@@ -120,10 +120,10 @@ Three repositories form a **one-way dependency chain**:
 
 How nixlab connects these pieces:
 
-| Piece | File(s)&nbsp;&nbsp; | What it does |
+| Piece | File(s) | What it does |
 |---|---|---|
 | **Shim** | `external/services.nix` | Re-exports every `servc--*` module of snowbank as `self.nixosModules.servc--*`, so the host file imports these services as local |
-| **Policy** | `policy/*.nix` (`systm--policy--*`) | Fleet-wide values for shared services: default ports, the main user, host addresses, fleet timers, and package choices. Sets options for service modules, imported by the host or profiles |
+| **Policy** | `policy/*.nix` (`systm--policy--*`) <br> | Fleet-wide values for shared services: default ports, the main user, host addresses, fleet timers, and package choices. Sets options for service modules, imported by the host or profiles |
 | **Adapter** | `stacks/<stack>.nix` | Translates facts (host metadata, the service registry, encrypted files) into stack's option surface |
 | **Secrets** | `sops/` | sops-nix wiring stays here: no shared repository references a secrets manager |
 
