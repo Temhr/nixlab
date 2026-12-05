@@ -133,11 +133,11 @@ How nixlab connects these pieces:
 |---|---|
 | a new self-hosted service that anyone could run | **snowbank** `services/<name>/` |
 | several services that must be wired together behind one switch | **snowstack** `stacks/<id>/` |
-| a value, port, path, user, or package choice *for this fleet* | **nixlab** `policy/` (or the host file for one host) |
+| a value, port, path, user, or package choice | **nixlab** `policy/` (or host/profile file) |
 | anything that reads host metadata, secrets, or `config.nixlab.*` | **nixlab** |
 | a host, user, or machine | **nixlab** `flake/data/` + `hosts/`/`home/`/`hardware/` |
 
-**Pins.** `flake.nix` pins `snowbank` and `snowstack` by tag; `snowstack`'s own snowbank input `follows` nixlab's, and `hermes-agent` follows `snowbank/hermes-agent`, so `flake.lock` holds exactly one revision of each. A tag survives `nix flake update`; see [Working Across the Three Repositories](#working-across-the-three-repositories).
+see [Working Across the Three Repositories](#working-across-the-three-repositories).
 
 ---
 ## Core Concepts
@@ -146,11 +146,11 @@ This section defines four recurring concepts. Other sections link here rather th
 
 ### Self-Registering Modules
 
-Each contributing file registers an output under its own name. Relative-path imports are reserved for files inside underscored `_directories`, and are used only by the owning module's entry point or its sibling files. All other consumers reference registered names such as `self.nixosModules.*` and `self.lib.*`.
+Each contributing file registers an output under its own name. Relative-paths are reserved for underscored `_directories`, to be used by the module's entry point or internal files. All others reference through registered name  `self.nixosModules.*` and `self.lib.*`.
 
 | Mechanism | How it works |
 |---|---|
-| **Discovery** | [import-tree](https://github.com/vic/import-tree) walks each top-level directory (`flake/`, `hosts/`, `home/`, ...) and evaluates every `.nix` file **except paths containing an `_`-prefixed segment**. Adding a file requires no edit anywhere else — see [Entry Point & Orchestration Files](#entry-point--orchestration-files). |
+| **Discovery** | [import-tree](https://github.com/vic/import-tree) walks each top-level directory (`flake/`, `hosts/`, `home/`, ...) and evaluates every `.nix` file **ignoring `_`-prefixed**. No hard-coded pathing — see [Entry Point & Orchestration Files](#entry-point--orchestration-files). |
 | **Registration** | Each file assigns into `flake.nixosModules.<name>`, `flake.homeModules.<name>`, or `flake.lib.<name>` — all declared as mergeable options (`lazyAttrsOf raw`, in `flake/schema/options.nix`), so [flake-parts](https://github.com/hercules-ci/flake-parts) deep-merges every contribution into one attrset. |
 | **Consumption** | Other files reference results only by registered name (`self.nixosModules.foo`, `self.lib.bar`) — never by path. Since `self` resolves lazily, this works regardless of tree position or evaluation order — see [Self-Registration in Practice](#self-registration-in-practice). |
 | **The contract** | Nothing is wired by path, so a file can move anywhere without breaking its dependents, as long as its registered name stays the same. |
