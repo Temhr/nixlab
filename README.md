@@ -142,12 +142,12 @@ see [Working Across the Three Repositories](#working-across-the-three-repositori
 ---
 ## <ins>Core Concepts</ins>
 
-This section defines some important concepts to how this repo is designed. 
-  - **Self-Registering** Modules - no hard-coding paths 
-  - **The Dendritic Pattern** - system functions assembled from features
+This section defines some important concepts to how this repo is designed:
+  - **Self-Registering** Modules - no hard-coded paths 
+  - **The Dendritic Pattern** - systems assembled from features
   - **Three-Axis Metadata** - Hardware, Hosts, & Users as independent concerns
 
-Also important are **Builders** (creating valid nix configurations from the metadata) and **Policy** (standard fleet wide opinions).
+Also important, **Builders** (creating valid nix configurations from the metadata) and **Policy** (standard fleet wide opinions).
 
 ### <ins>Self-Registering Modules</ins>
 
