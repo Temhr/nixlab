@@ -1,13 +1,13 @@
 # nixlab
 
-Modular NixOS configuration for laptops, desktops, and homelab servers. It uses the **Dendritic Pattern** with **flake-parts**: each file registers its own outputs, including metadata and library functions. Reusable components live in two sibling repositories: 
--  **[snowbank](https://github.com/Temhr/snowbank)** provides service modules and shared helpers
--  **[snowstack](https://github.com/Temhr/snowstack)** provides service stacks, including observability 
--  **<ins>nixlab</ins>** defines both the *fleet*: hosts, hardware, users, secrets wiring; and the *policy* governing shared-services.
+Modular NixOS configuration for laptops, desktops, and homelab servers. Service components live in two sibling repositories: 
+-  **[snowbank](https://github.com/Temhr/snowbank)** provides individual service application modules and shared helpers
+-  **[snowstack](https://github.com/Temhr/snowstack)** provides service stacks, which require a suite of service modules
+-  **<ins>nixlab</ins>** defines the *fleet* (hosts, hardware, users, secrets wiring), and the *policy* governing shared-services.
 
-New here? [Architecture at a Glance](#architecture-at-a-glance) for an overview, [The Repositories](#the-repositories) for their responsibilities, [Core Concepts](#core-concepts) for this README, [Observability](#observability-snowstack--snowbank) covers monitoring, while [Deployment & Automation](#deployment--automation) explains how updates propagate to hosts.
+[Architecture at a Glance](#architecture-at-a-glance) for an overview, [The Repositories](#the-repositories) for their responsibilities, [Core Concepts](#core-concepts) for this README, [Observability](#observability-snowstack--snowbank) covers monitoring, while [Deployment & Automation](#deployment--automation) explains how updates propagate to hosts.
 
-Initially adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with ideas from [EmergentMind](https://www.youtube.com/@Emergent_Mind), and [Vimjoyer](https://www.youtube.com/@vimjoyer); then rewritten almost entirely with Claude.
+Initially adapted from [Misterio77's nix-starter-configs](https://github.com/Misterio77/nix-starter-configs), with ideas from [EmergentMind](https://www.youtube.com/@Emergent_Mind), and [Vimjoyer](https://www.youtube.com/@vimjoyer); however rewritten almost entirely with Claude.
 
 ---
 
@@ -142,7 +142,7 @@ see [Working Across the Three Repositories](#working-across-the-three-repositori
 ---
 ## Core Concepts
 
-This section defines four recurring concepts. Other sections link here rather than repeat their explanations.
+This section defines some important concepts to how this repo is designed. Self-Registering Modules (no hard-coding paths), the Dendritic Pattern (system functions assembled from features), Three-Axis Metadata (Hardware, Hosts, & Users as independent concerns). Also important are Builders (creating valid nix configurations from the metadata) and Policy (standard fleet wide opinions).
 
 ### Self-Registering Modules
 
@@ -157,7 +157,6 @@ Each contributing file registers an output under its own name. Relative-paths ar
 
 The same pattern applies to configuration modules (`nixosModules` and `homeModules`), metadata or library functions (`flake.lib`), every file except those encapsulated by `_underscores`.
 
-
 ### The Dendritic Pattern
 
 Machines are assembled from capabilities: **Features → Profiles → Hosts**. The guiding questions are: a) *Which features does this profile need?* and b) *What profiles match this machine's roles?*
@@ -168,7 +167,7 @@ Machines are assembled from capabilities: **Features → Profiles → Hosts**. T
 4. **Host / User manifest** — `flake/data/hosts-meta.nix` and `users-meta.nix` select profiles through metadata; while a thin config file handles genuinely unique selections; see [Three-Axis Metadata](#three-axis-metadata-hardware-hosts--users)
 5. **Final outputs** — the [Builder Functions](#builder-functions) generate `nixosConfigurations.<hostname>` and `home-manager.users.<username>`, wiring overlays, secrets, and cross-host metadata automatically
 
-### Three-Axis Metadata: Hardware, Hosts & Users
+### Three-Axis Metadata: Hardware, Hosts, & Users
 
 Physical hardware, host identity, and user identity are independent axes; none is embedded in another. Any user can be assigned to any host; a hardware profile (`workstation-nvidia`) can serve multiple machines.
 
