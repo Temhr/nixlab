@@ -107,7 +107,7 @@ Three repositories form a **one-way dependency chain**:
 |---|---|---|---|
 | **<ins>nixlab</ins>** | hosts, hardware, users, secrets wiring, policy, repo adapters, overlays, desktop and app modules | everything below it | — |
 | **[snowstack](https://github.com/Temhr/snowstack)** | *stacks*: compositions of snowbank services behind one option surface | snowbank | host metadata, secrets-manager modules |
-| **[snowbank](https://github.com/Temhr/snowbank)** | every reusable service module, shared helper library (`snow.svc`), test harness | nixpkgs, other pkg flakes) | upstream repos, `specialArgs` reads, `config.nixlab.*`, secrets managers, one service importing another |
+| **[snowbank](https://github.com/Temhr/snowbank)** | every reusable service module, shared helper library (`snow.svc`), test harness | nixpkgs, other pkg flakes | upstream repos, `specialArgs` reads, `config.nixlab.*`, secrets managers, one service importing another |
 
 ```
  snowbank                          snowstack         nixlab
