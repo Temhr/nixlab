@@ -105,7 +105,7 @@ Three repositories form a **one-way dependency chain**:
 
 | Repository | Holds | May know about | Must never contain |
 |---|---|---|---|
-| **nixlab** | hosts, hardware, users, secrets wiring, policy, repo adapters, overlays, desktop and app modules | everything below it | — |
+| **<ins>nixlab</ins>** | hosts, hardware, users, secrets wiring, policy, repo adapters, overlays, desktop and app modules | everything below it | — |
 | **[snowstack](https://github.com/Temhr/snowstack)** | *stacks*: compositions of snowbank services behind one option surface | snowbank | host metadata, secrets-manager modules |
 | **[snowbank](https://github.com/Temhr/snowbank)** | every reusable service module, shared helper library (`snow.svc`), test harness | nixpkgs, other pkg flakes) | upstream repos, `specialArgs` reads, `config.nixlab.*`, secrets managers, one service importing another |
 
@@ -142,7 +142,12 @@ see [Working Across the Three Repositories](#working-across-the-three-repositori
 ---
 ## Core Concepts
 
-This section defines some important concepts to how this repo is designed. Self-Registering Modules (no hard-coding paths), the Dendritic Pattern (system functions assembled from features), Three-Axis Metadata (Hardware, Hosts, & Users as independent concerns). Also important are Builders (creating valid nix configurations from the metadata) and Policy (standard fleet wide opinions).
+This section defines some important concepts to how this repo is designed. 
+  - **Self-Registering** Modules - no hard-coding paths 
+  - **The Dendritic Pattern** - system functions assembled from features
+  - **Three-Axis Metadata** - Hardware, Hosts, & Users as independent concerns
+
+Also important are **Builders** (creating valid nix configurations from the metadata) and **Policy** (standard fleet wide opinions).
 
 ### Self-Registering Modules
 
