@@ -147,7 +147,7 @@ This section defines some important concepts to how this repo is designed:
   - **The Dendritic Pattern** - systems assembled from features
   - **Three-Axis Metadata** - Hardware, Hosts, & Users as independent concerns
 
-Also important, **Builders** (creating valid nix configurations from the metadata) and **Policy** (standard fleet wide opinions).
+Also important, **Builders** (creating valid nix configurations from the metadata) and **Policy** (fleet wide opinions).
 
 ### <ins>Self-Registering Modules</ins>
 
@@ -258,17 +258,17 @@ mkSystemUsersForHost = hostName: lib.genAttrs hostsMeta.${hostName}.systemUsers 
 
 ### <ins>Builder Functions</ins>
 
-Builder functions turn validated metadata into `nixosConfigurations` and `home-manager.users`. They are defined together in `flake/builders/fleet.nix` through `mkFleet`, which receives all inputs explicitly: `hostsMeta`, `usersMeta`, `hardwareMeta`, `nixpkgsConfig`, `overlays`, flake `inputs` and `self`, and the common module lists. The function therefore never reads `self.lib`. At the bottom of the file, registration passes in nixlab's data and publishes the results under their existing names. The table below summarizes the builders; later sections refer to them by name.
+Builder functions turn validated metadata into `nixosConfigurations` and `home-manager.users`. They are defined in `flake/builders/fleet.nix` through `mkFleet`, which receives all inputs explicitly: `hostsMeta`, `usersMeta`, `hardwareMeta`, `nixpkgsConfig`, `overlays`, flake `inputs` and `self`, and the common module lists. The table below summarizes the builders; later sections refer to them by name.
 
 | Function | Consumes | Does | Full detail |
 |---|---|---|---|
 | `mkHardwareProfile "<machine>"` | `hardwareMeta` | Machine name → filesystem layout + boot/initrd/kernel-module config | [Entry Point & Orchestration Files](#entry-point--orchestration-files) |
-| `mkHost { name; modules; }` | `hostsMeta`, `overlays`, `nixpkgsConfig` | Assembles the final `nixosConfiguration`: nixpkgs, sops-nix, overlays, `hostMeta`; resolves architecture/channel | [Build Flows](#build-flows) |
-| `mkHomeUsersForHost` / `mkHomeUser` | `hostsMeta`, `usersMeta` | One home-manager profile per user assigned to a host, resolving per-host overrides | [Build Flows](#build-flows) |
-| `mkSystemUsersForHost` / `mkSystemUser` (+ `mkSystemGroupsForHost`, `mkSystemPolicyForHost`) | `hostsMeta`, `usersMeta` | One NixOS system account per user assigned to a host, its group, and the passwordless-account policy | [Build Flows](#build-flows) |
-| `mkNsops { service; module; file; secret; target; restartUnits; … }` | — | Builds the repeated `nsops--<service>` secrets module (one secret → one service option) | [Secrets Management](#secrets-management) |
+| `mkHost { name; modules; }` | `hostsMeta`, `overlays`, `nixpkgsConfig` | Assembles final `nixosConfiguration`: nixpkgs, sops-nix, overlays, `hostMeta` | [Build Flows](#build-flows) |
+| `mkHomeUsersForHost` / `mkHomeUser` | `hostsMeta`, `usersMeta` | users' home-manager profiles assigned to hosts | [Build Flows](#build-flows) |
+| `mkSystemUsersForHost` / `mkSystemUser` (+ `mkSystemGroupsForHost`, `mkSystemPolicyForHost`) | `hostsMeta`, `usersMeta` | users' system accounts assigned to hosts | [Build Flows](#build-flows) |
+| `mkNsops { service; module; file; secret; target; restartUnits; … }` | — | Builds `nsops--<service>` secrets modules | [Secrets Management](#secrets-management) |
 
-A user can have a NixOS login account (`systemUsers`), a home-manager profile (`homeUsers`), or both. These are independent settings.
+User can have a NixOS login account (`systemUsers`), a home-manager profile (`homeUsers`), or both. These are independent settings.
 
 ### <ins>Policy</ins>
 
