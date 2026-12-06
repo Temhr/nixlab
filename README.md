@@ -160,7 +160,7 @@ The same pattern applies to configuration modules (`nixosModules` and `homeModul
 
 ### The Dendritic Pattern
 
-Machines are assembled from capabilities: **Features → Profiles → Hosts**. The guiding questions are: 1. *Which features does this profile need?* 2. *What profiles match this machine's roles?*
+Machines are assembled from capabilities: **Features → Profiles → Hosts**. The guiding questions are: a) *Which features does this profile need?* and b) *What profiles match this machine's roles?*
 
 1. **Feature Modules** — standalone services (external repos), secrets wiring (`sops/`), and modules grouped by shared behaviour (`hosts/common/{core,desktop,apps,automation,hardware}` and `home/common/{core,apps,shell}`)
 2. **Policy and stack adapters** — `policy/` holds this fleet's shared-service values. `stacks/` contains *adapters* which translate nixlab data (host metadata, service registry, and encrypted-file paths) into a **snowstack** interface
@@ -177,6 +177,9 @@ Physical hardware, host identity, and user identity are independent axes; none i
 | `hardwareMeta` | What, is this physical machine? | `flake/data/hardware-meta.nix` | `mkMachineMeta` (`flake/schema/hardware.nix`) | hostname, users |
 | `hostsMeta` | Which, matching network + user identity? | `flake/data/hosts-meta.nix` | `mkHostMeta` (`flake/schema/hosts.nix`) | physical hardware |
 | `usersMeta` | Who, is each user? | `flake/data/users-meta.nix` | plain attrset (validated by option decls) | hostname, hardware |
+
+<details>
+<summary>further code <i>(click to expand)</i></summary>
 
 **`hardwareMeta`** — keyed by **machine name**, not hostname (see [Module Naming & Profile Composition](#module-naming--profile-composition) for why those differ):
 ```nix
@@ -245,6 +248,8 @@ mkSystemUsersForHost = hostName: lib.genAttrs hostsMeta.${hostName}.systemUsers 
 **Escape hatches** allow per-combination files when a configuration is genuinely unique; they are not the default:
 - `home/users/<username>-<hostname>.nix`, wired via `hostOverrides.<host>.extraModules`, when one user@host combo needs unique content (e.g. GPU tooling for `temhr` on `nixace`) — mirroring how sparse `hosts/nixzen.nix` and substantial `hosts/nixace.nix` coexist
 - `hardwareMeta`'s per-entry `extraConfig` field, for a machine with a genuinely exotic boot requirement
+
+</details>
 
 
 ### Builder Functions
