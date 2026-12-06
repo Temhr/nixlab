@@ -151,7 +151,7 @@ Also important, **Builders** (creating valid nix configurations from the metadat
 
 ### <ins>Self-Registering Modules</ins>
 
-Each contributing file registers an output under a unique name. Relative-paths only for underscored `_directories` used by module's entry point or internal files. All others reference through registered names  `self.nixosModules.*` and `self.lib.*`.
+Each contributing file registers an output under a unique name, which all others reference through `self.nixosModules.*` and `self.lib.*`. Relative-paths used only for underscored `_directories` by module's entry point or internal files.
 
 | Mechanism | How it works |
 |---|---|
