@@ -19,9 +19,9 @@
 
     # Version Pinned Apps (2026-05-16).
     # https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ol/ollama/package.nix
-    nixpkgs-ollama.url = "github:nixos/nixpkgs/8c7f61d1ad8f77d44c706f2738c729e4879049cf";
+    nixpkgs-ollama.url = "github:nixos/nixpkgs/a9cee089ef12b87a885c0b5815cab8c9c2e0f5b3";
     # https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/op/open-webui/package.nix
-    nixpkgs-open-webui.url = "github:nixos/nixpkgs/910564c14c038f431076737ea6a7c20e656bb980";
+    nixpkgs-open-webui.url = "github:nixos/nixpkgs/e0b39ee9df5581a203aa7656509f267ee4632ec1";
     # ComfyUI Pin is in nixlab/overlays/_comfyui-p5000.nix
 
     # https://github.com/NousResearch/hermes-agent/tree/v2026.8.3 <- branch number
