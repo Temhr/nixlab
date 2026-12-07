@@ -33,7 +33,7 @@ in {
       pname = "ollama-cuda-p5000";
       name = "ollama-cuda-p5000-${old.version}";
       # If the Go vendor step fails with a hash mismatch, paste the "got:" hash here.
-      vendorHash = "sha256-1mzJrZUHH2ouP6I+LVojHbft7No5AumqKZVq0I/Ubsg=";
+      vendorHash = "sha256-uve9hwFUf+AJC05tu8R5jii6llDGyEe3ZCxnnvede78=";
     });
 
   ollama = stablePkgs.ollama;
