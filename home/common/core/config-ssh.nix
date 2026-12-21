@@ -3,8 +3,8 @@
   flake.homeModules.home--core--config-ssh = {allHosts, ...}: let
     knownHostsContent = ''
       ${allHosts.nixace.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCreYjOLUq1oZLO2b2AIcXraemxfxJAxhdrSNWwIL2w
-      ${allHosts.nixsun.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAbIHaFx/TMMHN0u3nCPkWsRRZftuo13SqBQl7t8aJQB
-      ${allHosts.nixvat.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINcqvMDczeLZ30PYuO84CVmSgZtALxDsRe4FW/NhMu3U
+      ${allHosts.nixsun.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINcqvMDczeLZ30PYuO84CVmSgZtALxDsRe4FW/NhMu3U
+      ${allHosts.nixvat.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAbIHaFx/TMMHN0u3nCPkWsRRZftuo13SqBQl7t8aJQB
       ${allHosts.nixtop.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBGw2308+cJc73xCDEP0Nwcmq4ukXF3n+URNi+5/F/oH
       ${allHosts.nixzen.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAh/ymwvcsU3BllR+nJzc75e2lFvxXFjep99Pk7cMSoo
       ${allHosts.nixnas1.address} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPNNcboFPyQsfJKekGrHQp566uJLSwvHHbdtHFYfM7+t

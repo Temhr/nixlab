@@ -124,7 +124,7 @@
           #"--chmod=g+rwx"
 
           # EXCLUDE TROUBLESOME SHELF ITEMS (by name)
-          "--exclude=*/.config/*"
+          "--exclude=*Cache*"
           "--exclude=*/.local/state/*"
           "--exclude=*/share/applications/*"
           "--exclude=*/share/plasma-manager/*"
