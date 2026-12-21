@@ -19,6 +19,7 @@ _rantheme="${_themes[$((RANDOM % ${#_themes[@]}))]}"
 # Back up current config then write new one
 \cp -f "$_ghostty_config" "${_ghostty_config}.bak"
 {
+    echo "async-backend = epoll"
     echo "app-notifications = false"
     echo "palette = 0=#$(_randhex)"
     echo "palette = 1=#$(_randhex)"
