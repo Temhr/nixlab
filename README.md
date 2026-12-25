@@ -1,35 +1,29 @@
 # nixlab
  
-**A declarative NixOS fleet for laptops, desktops and homelab servers, built as three layered flakes.**
+NixOS configuration for laptops, desktops and homelab servers, built from layered flakes.
+ - **<ins>nixlab</ins>** - The fleet; machines, hosts, users, secrets wiring, and policy.
+ - **[snowstack](https://github.com/Temhr/snowstack)** - Stacks; wire several services together behind one option surface.
+ - **[snowbank](https://github.com/Temhr/snowbank)** - Service modules; reusable, fleet-agnostic, including shared helpers.
  
-| Repository | In one sentence |
-|---|---|
-| **<ins>nixlab</ins>** | The fleet: its machines, hosts, users, secrets wiring and policy. |
-| **[snowstack](https://github.com/Temhr/snowstack)** | Stacks that wire several services together behind one option surface. |
-| **[snowbank](https://github.com/Temhr/snowbank)** | Reusable, fleet-agnostic NixOS service modules and their shared helpers. |
+## Principles
  
-## Highlights
- 
-- **Declarative:** every system is described in version-controlled Nix.
-- **Modular:** machines are assembled from features and profiles, not copied configurations.
-- **Independent identities:** hardware, host and user are described separately.
-- **Reusable:** services know nothing about the fleet that runs them.
-- **Central policy:** fleet-wide values live in one place.
-- **Isolated dependencies:** each repository depends only on the layers below it.
-- **Automated:** hosts update, upgrade and reboot on timers.
-- **Verifiable:** refactors are proved by comparing derivations.
+- **Declarative:** every system is codified in version-controlled Nixlang
+- **Modular:** isolated, and composable Nixlang expressions
+- **Independent axis:** hardware, host, and user defined separately
+- **Reusable:** services know nothing about the fleet that runs them
+- **Central policy:** fleet-wide values live in one place
+- **Isolated dependencies:** each repository depends only on the layers below it
+- **Automated:** hosts update, upgrade and reboot on timers
+- **Verifiable:** refactors are proved by comparing derivations
  
 ## How to read this document
  
-The document narrows in scope and grows in density. **Part I** applies to any Nix system, **Part II** to all three repositories, and **Part III** to this one. Each part assumes everything before it.
- 
-| I want to… | Go to |
-|---|---|
-| Install a machine | [First install](#24-operations) |
-| Run day-to-day commands | [Operations](#24-operations) |
-| Understand what happens overnight | [Deployment](#25-deployment) |
-| Add a host, user, service or secret | [How-to guides](#26-how-to-guides) |
-| Fix an error | [Troubleshooting](#27-troubleshooting) |
+**Part I**: Nix systems, **Part II**: The three repositories, and **Part III**: This flake
+ - [First install](#24-operations) - Install a machine
+ - [Operations](#24-operations) - Run day-to-day commands
+ - [Deployment](#25-deployment) - Understand what happens overnight
+ - [How-to guides](#26-how-to-guides) - Add a host, user, service or secret
+ - [Troubleshooting](#27-troubleshooting) - Fix an error
  
 ## Table of contents
  
