@@ -5,20 +5,7 @@ NixOS configuration for laptops, desktops and homelab servers, built from layere
  - **[snowstack](https://github.com/Temhr/snowstack)** - Stacks; wire several services together behind one option surface.
  - **[snowbank](https://github.com/Temhr/snowbank)** - Service modules; reusable, fleet-agnostic, including shared helpers.
  
-## Principles
- 
-- **Declarative:** every system is codified in version-controlled Nixlang
-- **Modular:** isolated, and composable Nixlang expressions
-- **Independent axis:** hardware, host, and user defined separately
-- **Reusable:** services know nothing about the fleet that runs them
-- **Central policy:** fleet-wide values live in one place
-- **Isolated dependencies:** each repository depends only on the layers below it
-- **Automated:** hosts update, upgrade and reboot on timers
-- **Verifiable:** refactors are proved by comparing derivations
- 
-## How to read this document
- 
-**Part I**: Nix systems, **Part II**: The three repositories, and **Part III**: This flake
+Quick action:
  - [First install](#24-operations) - Install a machine
  - [Operations](#24-operations) - Run day-to-day commands
  - [Deployment](#25-deployment) - Understand what happens overnight
