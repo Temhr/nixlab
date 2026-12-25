@@ -1,27 +1,20 @@
 # nixlab
  
 NixOS configuration for laptops, desktops and homelab servers, built from layered flakes.
- - **<ins>nixlab</ins>** - The fleet; machines, hosts, users, secrets wiring, and policy.
- - **[snowstack](https://github.com/Temhr/snowstack)** - Stacks; wire several services together behind one option surface.
- - **[snowbank](https://github.com/Temhr/snowbank)** - Service modules; reusable, fleet-agnostic, including shared helpers.
- 
-Quick action:
- - [First install](#24-operations) - Install a machine
- - [Operations](#24-operations) - Run day-to-day commands
- - [Deployment](#25-deployment) - Understand what happens overnight
- - [How-to guides](#26-how-to-guides) - Add a host, user, service or secret
- - [Troubleshooting](#27-troubleshooting) - Fix an error
+ 1. **<ins>nixlab</ins>** (this repo) - Fleet metadata; machines, hosts, users, secrets wiring, and policy.
+ 1. **[snowstack](https://github.com/Temhr/snowstack)** - Stacks; wires several services together behind one option surface.
+ 1. **[snowbank](https://github.com/Temhr/snowbank)** - Service modules; reusable, fleet-agnostic, including shared helpers.
  
 ## Table of contents
  
-- **[Part I: Nix and NixOS](#part-i-nix-and-nixos)**
+- **Part I: Nix and NixOS**
   - [1. Declarative configuration management](#1-declarative-configuration-management)
   - [2. Flakes](#2-flakes)
   - [3. The module system](#3-the-module-system)
   - [4. Extending a system](#4-extending-a-system)
   - [5. Composing large flakes](#5-composing-large-flakes)
   - [6. Design principles](#6-design-principles)
-- **[Part II: The project](#part-ii-the-project)**
+- **Part II: The project**
   - [7. Architecture](#7-architecture)
   - [8. Governance](#8-governance)
   - [9. Services in snowbank](#9-services-in-snowbank)
@@ -31,7 +24,7 @@ Quick action:
   - [13. Verification](#13-verification)
   - [14. Cross-repository development](#14-cross-repository-development)
   - [15. Extending the project](#15-extending-the-project)
-- **[Part III: nixlab](#part-iii-nixlab)**
+- **Part III: nixlab**
   - [16. The fleet at a glance](#16-the-fleet-at-a-glance)
   - [17. Repository layout](#17-repository-layout)
   - [18. Metadata](#18-metadata)
@@ -40,10 +33,10 @@ Quick action:
   - [21. Fleet policy](#21-fleet-policy)
   - [22. Secrets wiring](#22-secrets-wiring)
   - [23. Observability](#23-observability)
-  - [24. Operations](#24-operations)
+  - [24. Operations](#24-operations) - Installation, or day-to-day commands
   - [25. Deployment](#25-deployment)
-  - [26. How-to guides](#26-how-to-guides)
-  - [27. Troubleshooting](#27-troubleshooting)
+  - [26. How-to guides](#26-how-to-guides) - Add a host, user, service or secret
+  - [27. Troubleshooting](#27-troubleshooting) - Fix an error
   - [28. Reference](#28-reference)
  
 ---
