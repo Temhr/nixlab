@@ -57,7 +57,6 @@
     ## List packages installed in system profile. To search, run:
     ## $ nix search wget
     environment.systemPackages = with pkgs; [
-      python3 #High-level dynamically-typed programming language
     ];
 
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
