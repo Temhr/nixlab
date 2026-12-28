@@ -62,11 +62,14 @@ A system's build result is its *toplevel derivation*. If two configurations prod
  
 ## 2. Flakes
  
-A flake is a source tree with a root `flake.nix` that declares:
+The standardised schema for Nix projects. A flake is a directory with `flake.nix` at the root, which declares:
  
-- **inputs:** other flakes and sources it depends on
-- **outputs:** what it provides, such as systems, modules, packages, apps and checks
-- **flake.lock:** the exact revision of every input
+- **inputs** - what it needs; other flakes and sources it depends on
+- **outputs** - what it produces; such as systems, modules, packages, apps and checks
+- **flake.lock** - auto-generated reference of the exact current revisions of each input
+
+<details>
+<summary><b>Mechanisms - Affects</b> ...</summary>
  
 | Mechanism | Effect |
 |---|---|
@@ -75,7 +78,8 @@ A flake is a source tree with a root `flake.nix` that declares:
 | Tag-pinned URL | `nix flake update` resolves the same tag again, so the input stays put. |
  
 A flake in a Git repository **sees only tracked files**. Run `git add` on new files before evaluating them.
- 
+</details>
+
 ## 3. The module system
  
 A NixOS or Home Manager **module** declares *options* (typed settings), defines *config* (values for options), or both. All imported modules are merged into one configuration.
