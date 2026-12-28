@@ -57,6 +57,7 @@
     ## List packages installed in system profile. To search, run:
     ## $ nix search wget
     environment.systemPackages = with pkgs; [
+      qbittorrent # Featureful free software BitTorrent client
     ];
 
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
