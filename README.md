@@ -62,11 +62,11 @@ A system's build result is its *toplevel derivation*. If two configurations prod
  
 ## 2. Flakes
  
-The standardised schema for Nix projects. A flake is a directory with `flake.nix` at the root, which declares:
+Standardised schema for Nix projects; entry point of a configuration. [A flake](https://wiki.nixos.org/wiki/Flakes) is a directory with `flake.nix` at the root. Declares:
  
 - **inputs** - what it needs; other flakes and sources it depends on
-- **outputs** - what it produces; such as systems, modules, packages, apps and checks
-- **flake.lock** - auto-generated reference of the exact current revisions of each input
+- **outputs** - what it produces; systems, modules, packages, apps, and evaluation checks
+- **flake.lock** - auto-generated reference file, contains the exact commit revisions of each input
 
 <details>
 <summary><b>Mechanisms - Affects</b> ...</summary>
@@ -82,7 +82,7 @@ A flake in a Git repository **sees only tracked files**. Run `git add` on new fi
 
 ## 3. Modularisation
  
-Splitting a configuration into multiple, encapsulated, reusable, modules; each imported and merged at evaluation. [Modules are comprised](https://nixos.org/manual/nixos/stable/#sec-writing-modules) of three attributes:
+Splitting a configuration into multiple, encapsulated, reusable, components; each imported and merged at evaluation. [Modules are comprised](https://nixos.org/manual/nixos/stable/#sec-writing-modules) of three attributes:
   - `imports = [ ... ];`; enumerates filepaths for inclusion 
   - `options = { ... };`; declares options for interaction
   - `config = { ... };`; defines options for modification
