@@ -89,7 +89,7 @@ Splits a configuration into multiple, composable, encapsulated, reusable, module
 <dl><dd>
  
  #### <ins>Priority</ins>
- Declaration conflicts which are resolved by giving precedence to the definition with the lowest value
+ Declaration conflicts, which are resolved by giving precedence to the definition with the lowest value
  
  <details>
  <summary><b>merge rules</b> ...</summary>
