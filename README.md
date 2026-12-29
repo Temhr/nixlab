@@ -82,11 +82,13 @@ A flake in a Git repository **sees only tracked files**. Run `git add` on new fi
 
 ## 3. The module system
  
-A NixOS or Home Manager **module** declares *options* (typed settings), defines *config* (values for options), or both. All imported modules are merged into one configuration.
+Modularisation is splitting a configuration into multiple encapsulated files; each defined by `config = { ... };`, modifiable through `options = { ... };`, and imported using `imports = [ ... ];`.  All imported NixOS or Home Manager modules are joined at evaluation.
  
-### Priorities
- 
-When several modules define one option, only the definitions with the **lowest priority number** are kept.
+### <ins>Priority</ins>
+When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
+
+<details>
+<summary><b>priority merge rules</b> ...</summary>
  
 ```
   strongest   lib.mkForce          50
@@ -96,11 +98,15 @@ When several modules define one option, only the definitions with the **lowest p
   weakest     option's default   1500
 ```
  
-- Definitions at equal priority are **merged** where the type allows it. Lists concatenate; two different scalar values are an error.
-- A list wrapped in a weaker priority is **discarded** when a stronger definition exists. It is not merged.
-- `lib.mkBefore` changes the *order* of list items, not their priority.
+- Definitions at equal priority are **merged** where the type allows it. Lists concatenate; two different scalar values are an error
+- A list wrapped in a weaker priority is **discarded** when a stronger definition exists. It is not merged
+- `lib.mkBefore`, `lib.mkOrder`, `lib.mkAfter` changes the merge *order* of list items, not their priority
+</details>
  
-### Conditional configuration
+### <ins>Conditionals</ins>
+ 
+<details>
+<summary><b>conditional merge rules</b> ...</summary>
  
 | Construct | Use when | Behaviour |
 |---|---|---|
@@ -108,6 +114,7 @@ When several modules define one option, only the definitions with the **lowest p
 | `lib.optionalAttrs cond { … }` | The option may not exist | Removes the attributes entirely. |
  
 Decide which definitions to make by inspecting `options`, not `config`. Reading `config` for that decision can cause infinite recursion.
+</details>
  
 ## 4. Extending a system
  
