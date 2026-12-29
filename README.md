@@ -89,10 +89,10 @@ Splitting a configuration file into multiple, encapsulated, reusable, modules; e
 <dl><dd>
  
  #### <ins>Priority</ins>
- When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
+ Resolves option conflicts by giving precedence to the definition with the lowest value
  
  <details>
- <summary><b>priority merge rules</b> ...</summary>
+ <summary><b>merge rules</b> ...</summary>
   
  ```
    strongest   lib.mkForce          50
@@ -110,7 +110,7 @@ Splitting a configuration file into multiple, encapsulated, reusable, modules; e
  #### <ins>Conditionals</ins>
  
  <details>
- <summary><b>conditional merge rules</b> ...</summary>
+ <summary><b>merge rules</b> ...</summary>
   
  | Construct | Use when | Behaviour |
  |---|---|---|
