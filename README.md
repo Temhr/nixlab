@@ -82,10 +82,13 @@ A flake in a Git repository **sees only tracked files**. Run `git add` on new fi
 
 ## 3. The module system
  
-Splitting a configuration file into multiple, encapsulated, reusable, modules; each defined by `config = { ... };`, modifiable through `options = { ... };`, and imported using `imports = [ ... ];`.  All imported NixOS and Home Manager modules are merged at evaluation.
+Splitting a configuration file into multiple, encapsulated, reusable, modules; each module is imported and merged at evaluation and contains three attributes:
+  - `imports = [ ... ];`; enumerates filepaths for inclusion 
+  - `options = { ... };`; declares options for interaction
+  - `config = { ... };`; defines options for modification
  
-### <ins>Priority</ins>
-When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
+#### &ensp; <ins>Priority</ins>
+&ensp; When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
 
 <details>
 <summary><b>priority merge rules</b> ...</summary>
@@ -103,7 +106,7 @@ When several modules define a single option, priority resolves conflicts by givi
 - `lib.mkBefore`, `lib.mkOrder`, `lib.mkAfter` changes the merge *order* of list items, not their priority
 </details>
  
-### <ins>Conditionals</ins>
+#### &ensp; <ins>Conditionals</ins>
  
 <details>
 <summary><b>conditional merge rules</b> ...</summary>
