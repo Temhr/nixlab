@@ -82,14 +82,14 @@ A flake in a Git repository **sees only tracked files**. Run `git add` on new fi
 
 ## 3. The module system
  
-Splitting a configuration file into multiple, encapsulated, reusable, modules; each module is imported and merged at evaluation and contains three attributes:
+Splitting a configuration file into multiple, encapsulated, reusable, modules; each is imported and merged at evaluation. [Modules are comprised](https://nixos.org/manual/nixos/stable/#sec-writing-modules) of three attributes:
   - `imports = [ ... ];`; enumerates filepaths for inclusion 
   - `options = { ... };`; declares options for interaction
   - `config = { ... };`; defines options for modification
 <dl><dd>
  
  #### <ins>Priority</ins>
- Resolves option conflicts by giving precedence to the definition with the lowest value
+ Declaration conflicts which are resolved by giving precedence to the definition with the lowest value
  
  <details>
  <summary><b>merge rules</b> ...</summary>
@@ -108,7 +108,8 @@ Splitting a configuration file into multiple, encapsulated, reusable, modules; e
  </details>
   
  #### <ins>Conditionals</ins>
- 
+ Definitions which are conditional, depending on the value of another option
+  
  <details>
  <summary><b>merge rules</b> ...</summary>
   
