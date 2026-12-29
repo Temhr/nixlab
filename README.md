@@ -82,7 +82,7 @@ A flake in a Git repository **sees only tracked files**. Run `git add` on new fi
 
 ## 3. Modularisation
  
-Splitting a configuration into multiple, encapsulated, reusable, components; each imported and merged at evaluation. [Modules are comprised](https://nixos.org/manual/nixos/stable/#sec-writing-modules) of three attributes:
+Splits a configuration into multiple, composable, encapsulated, reusable, modules; each imported and merged at evaluation. [Modules are comprised](https://nixos.org/manual/nixos/stable/#sec-writing-modules) of three attributes:
   - `imports = [ ... ];`; enumerates filepaths for inclusion 
   - `options = { ... };`; declares options for interaction
   - `config = { ... };`; defines options for modification
