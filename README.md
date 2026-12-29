@@ -86,38 +86,40 @@ Splitting a configuration file into multiple, encapsulated, reusable, modules; e
   - `imports = [ ... ];`; enumerates filepaths for inclusion 
   - `options = { ... };`; declares options for interaction
   - `config = { ... };`; defines options for modification
+<dl><dd>
  
-#### &ensp; <ins>Priority</ins>
-&ensp; When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
-
-<details>
-<summary><b>priority merge rules</b> ...</summary>
+ #### <ins>Priority</ins>
+ When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
  
-```
-  strongest   lib.mkForce          50
-      │       plain assignment    100
-      │       lib.mkOverride 900  900
-      ▼       lib.mkDefault      1000
-  weakest     option's default   1500
-```
+ <details>
+ <summary><b>priority merge rules</b> ...</summary>
+  
+ ```
+   strongest   lib.mkForce          50
+       │       plain assignment    100
+       │       lib.mkOverride 900  900
+       ▼       lib.mkDefault      1000
+   weakest     option's default   1500
+ ```
+  
+ - Definitions at equal priority are **merged** where the type allows it. Lists concatenate; two different scalar values are an error
+ - A list wrapped in a weaker priority is **discarded** when a stronger definition exists. It is not merged
+ - `lib.mkBefore`, `lib.mkOrder`, `lib.mkAfter` changes the merge *order* of list items, not their priority
+ </details>
+  
+ #### <ins>Conditionals</ins>
  
-- Definitions at equal priority are **merged** where the type allows it. Lists concatenate; two different scalar values are an error
-- A list wrapped in a weaker priority is **discarded** when a stronger definition exists. It is not merged
-- `lib.mkBefore`, `lib.mkOrder`, `lib.mkAfter` changes the merge *order* of list items, not their priority
-</details>
- 
-#### &ensp; <ins>Conditionals</ins>
- 
-<details>
-<summary><b>conditional merge rules</b> ...</summary>
- 
-| Construct | Use when | Behaviour |
-|---|---|---|
-| `lib.mkIf cond { … }` | The option is known to exist | Keeps the attribute names, so naming a missing option still fails even if `cond` is false. |
-| `lib.optionalAttrs cond { … }` | The option may not exist | Removes the attributes entirely. |
- 
-Decide which definitions to make by inspecting `options`, not `config`. Reading `config` for that decision can cause infinite recursion.
-</details>
+ <details>
+ <summary><b>conditional merge rules</b> ...</summary>
+  
+ | Construct | Use when | Behaviour |
+ |---|---|---|
+ | `lib.mkIf cond { … }` | The option is known to exist | Keeps the attribute names, so naming a missing option still fails even if `cond` is false. |
+ | `lib.optionalAttrs cond { … }` | The option may not exist | Removes the attributes entirely. |
+  
+ Decide which definitions to make by inspecting `options`, not `config`. Reading `config` for that decision can cause infinite recursion.
+ </details>
+</dd></dl>
  
 ## 4. Extending a system
  
