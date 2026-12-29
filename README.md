@@ -82,7 +82,7 @@ A flake in a Git repository **sees only tracked files**. Run `git add` on new fi
 
 ## 3. The module system
  
-Modularisation is splitting a configuration into multiple encapsulated files; each defined by `config = { ... };`, modifiable through `options = { ... };`, and imported using `imports = [ ... ];`.  All imported NixOS or Home Manager modules are joined at evaluation.
+Splitting a configuration file into multiple, encapsulated, reusable, modules; each defined by `config = { ... };`, modifiable through `options = { ... };`, and imported using `imports = [ ... ];`.  All imported NixOS and Home Manager modules are merged at evaluation.
  
 ### <ins>Priority</ins>
 When several modules define a single option, priority resolves conflicts by giving precedence to the definition with the lowest value
