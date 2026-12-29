@@ -10,7 +10,7 @@ NixOS configuration for laptops, desktops and homelab servers, built from layere
 - **Part I: Nix and NixOS**
   - [1. Ecosystem Terminology](#1-ecosystem-terminology)
   - [2. Flakes](#2-flakes)
-  - [3. The module system](#3-the-module-system)
+  - [3. Modularisation](#3-modularisation)
   - [4. Extending a system](#4-extending-a-system)
   - [5. Composing large flakes](#5-composing-large-flakes)
   - [6. Design principles](#6-design-principles)
@@ -80,7 +80,7 @@ The standardised schema for Nix projects. A flake is a directory with `flake.nix
 A flake in a Git repository **sees only tracked files**. Run `git add` on new files before evaluating them.
 </details>
 
-## 3. The module system
+## 3. Modularisation
  
 Splitting a configuration file into multiple, encapsulated, reusable, modules; each is imported and merged at evaluation. [Modules are comprised](https://nixos.org/manual/nixos/stable/#sec-writing-modules) of three attributes:
   - `imports = [ ... ];`; enumerates filepaths for inclusion 
