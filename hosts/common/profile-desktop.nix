@@ -24,6 +24,8 @@
     ## Automatic login for this user
     services.displayManager.autoLogin.user = config.nixlab.mainUser;
 
+    programs.vlc.enable = true; #Cross-platform media player and streaming server
+
     # Define your Flatpak packages here
     flatpakPackages = [
       "net.davidotek.pupgui2" # ProtonUp-Qt Install Wine- and Proton-based compatibility tools

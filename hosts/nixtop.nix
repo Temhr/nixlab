@@ -35,7 +35,6 @@
     ## MEDIA PACKAGES
     #obs.enable = true; #Free and open source software for video recording and live streaming
     #spotify.enable = true; #Play music from the Spotify music service
-    vlc.enable = true; #Cross-platform media player and streaming server
     ## VIRTUALIZATIONS
     #quickemu.enable = true; #Quickly create and run optimised Windows, macOS and Linux virtual machines
 
