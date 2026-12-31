@@ -10,7 +10,7 @@ _final: prev: {
           name = "smartctl-exporter-pr397.patch";
           url = "https://github.com/prometheus-community/smartctl_exporter/commit/93a8b0a3a915d4eeee0435549366600846c4c3ae.patch";
           includes = ["main.go"]; # skip the PR's test
-          hash = prev.lib.fakeHash;
+          hash = "sha256-UgRCYzhTasENQik1JLgUQrTDe5+qLai6skDUXRwzkzU=";
         })
       ];
   });
