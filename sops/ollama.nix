@@ -9,9 +9,9 @@
     ownerOption = "webuiUser";
     groupOption = "webuiGroup";
     description = ''
-        Path to the sops-encrypted ollama secrets file.
-        Defaults to ollama.yaml co-located with this module.
-        Override per-host if needed.
+      Path to the sops-encrypted ollama secrets file.
+      Defaults to ollama.yaml co-located with this module.
+      Override per-host if needed.
     '';
   };
 }

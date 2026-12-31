@@ -52,6 +52,5 @@
       # An offline laptop would otherwise wait this long before the login screen.
       serviceConfig.TimeoutStartSec = "60s";
     };
-
   };
 }

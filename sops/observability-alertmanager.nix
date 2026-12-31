@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.nsops--observability-alertmanager = ({
+  flake.nixosModules.nsops--observability-alertmanager = {
     config,
     lib,
     ...
@@ -48,5 +48,5 @@
       snow.services.alertmanager.environmentFile =
         config.sops.secrets.ALERTMANAGER_ENV.path;
     };
-  });
+  };
 }

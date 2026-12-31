@@ -1,6 +1,10 @@
 # Your values for the fleet-gitops module (replaces hosts/common/automation/-nixos-upgrade, -flake-update, -nixlab-gpull).
 {...}: {
-  flake.nixosModules.systm--policy--fleet = {config, lib, ...}: let
+  flake.nixosModules.systm--policy--fleet = {
+    config,
+    lib,
+    ...
+  }: let
     u = config.nixlab.mainUser;
     o = lib.mkOverride 900;
   in {

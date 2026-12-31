@@ -2,15 +2,15 @@
 # One secret, wired into one option of the service module. Secret names and unit names are passed in unchanged.
 {lib, ...}: {
   flake.lib.mkNsops = {
-    service,                 # option name under snow.services (e.g. "glance")
-    module,                  # service module to import (e.g. "servc--glance")
-    file,                    # co-located encrypted file, as a path literal (./glance.yaml)
-    secret,                  # sops secret name (unchanged from the old file)
-    target,                  # option of the service that receives the decrypted path (e.g. "secretsEnvFile")
-    restartUnits,            # units restarted when the secret rotates
-    ownerOption ? "user",    # service option holding the owner, or ...
+    service, # option name under snow.services (e.g. "glance")
+    module, # service module to import (e.g. "servc--glance")
+    file, # co-located encrypted file, as a path literal (./glance.yaml)
+    secret, # sops secret name (unchanged from the old file)
+    target, # option of the service that receives the decrypted path (e.g. "secretsEnvFile")
+    restartUnits, # units restarted when the secret rotates
+    ownerOption ? "user", # service option holding the owner, or ...
     groupOption ? "group",
-    owner ? null,            # ... a literal owner/group
+    owner ? null, # ... a literal owner/group
     group ? null,
     format ? null,
     mode ? null,

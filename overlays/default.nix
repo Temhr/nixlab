@@ -9,7 +9,6 @@ in {
     additions = final: _prev: import ../pkgs final.pkgs;
 
     modifications = final: prev: let
-
       ollamaOverlay =
         import ./_ollama-p5000.nix {
           nixpkgs-ollama = inputs.nixpkgs-ollama;
@@ -22,7 +21,6 @@ in {
       pytorchOverlay = import ./_pytorch-p5000.nix final prev;
       comfyuiOverlay = import ./_comfyui-p5000.nix final prev;
       smartctlOverlay = import ./_smartctl-exporter.nix final prev;
-
     in
       ollamaOverlay // pytorchOverlay // comfyuiOverlay // smartctlOverlay;
 

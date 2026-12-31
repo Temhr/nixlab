@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.nsops--observability-grafana = ({
+  flake.nixosModules.nsops--observability-grafana = {
     config,
     lib,
     ...
@@ -36,5 +36,5 @@
         secretKeyFile = lib.mkDefault config.sops.secrets.GRAFANA_SECRET_KEY.path;
       };
     };
-  });
+  };
 }
