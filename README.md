@@ -89,7 +89,7 @@ Splits a configuration into multiple, composable, encapsulated, reusable, module
 <dl><dd>
  
  #### <ins>Priority</ins>
- Declaration conflicts, which are resolved by giving precedence to the definition with the lowest value
+ Declaration conflicts are resolved by giving precedence to the definition with the lowest value
  
  <details>
  <summary><b>merge rules</b> ...</summary>
@@ -108,7 +108,7 @@ Splits a configuration into multiple, composable, encapsulated, reusable, module
  </details>
   
  #### <ins>Conditionals</ins>
- Definitions which are conditional, depending on the value of another option
+ Definitions which are dependent on the value of another option
   
  <details>
  <summary><b>merge rules</b> ...</summary>
@@ -124,9 +124,9 @@ Splits a configuration into multiple, composable, encapsulated, reusable, module
  
 ## 4. Extending a system
  
-- **Overlays** are `final: prev: { … }` functions that add to or change a package set.
-- **`specialArgs`** passes extra arguments to every module in a system. It is convenient, but a module that reads them only works where they are supplied.
-- **Secrets** must not enter the Nix store, which is readable by local users. Modules should accept **file paths** and let an activation-time tool such as sops-nix or agenix create the files.
+- **Overlays**; `final: prev: { … }` functions that add to or change a package set
+- **`specialArgs`**; passes extra arguments to every module in a system
+- **Secrets**; do not enter the readable Nix store. Modules accept **file paths** and let an activation-time tool such as sops-nix or agenix create the files
  
 ## 5. Composing large flakes
  
